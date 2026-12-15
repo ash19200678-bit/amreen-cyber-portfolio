@@ -4,627 +4,972 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMREEN | Anime Creative Portfolio</title>
+
+<title>AMREEN | Creative Portfolio</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Times New Roman", serif;
-  scroll-behavior: smooth;
-}
-
-:root {
-  --pink: #f7b5c2;
-  --light: #fff0f2;
-  --red: #bd1738;
-  --dark: #342326;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: "Times New Roman", serif;
 }
 
 body {
-  background: #fff7f7;
-  color: var(--dark);
-  overflow-x: hidden;
+    background: #fff8f5;
+    color: #512b36;
+    overflow-x: hidden;
 }
 
+:root {
+    --pink: #f7c7d4;
+    --dark-pink: #e88da8;
+    --red: #9d2547;
+    --cream: #fff8f5;
+}
+
+/* NAVIGATION */
+
 header {
-  height: 85px;
-  padding: 0 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 20;
-  background: rgba(255,247,247,.94);
-  border-bottom: 1px solid #f6d5dc;
-  backdrop-filter: blur(12px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 17px 7%;
+    background: rgba(255,248,245,0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px #e8b9c755;
 }
 
 .logo {
-  font-size: 35px;
-  color: var(--red);
-  font-weight: bold;
-  letter-spacing: 2px;
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--red);
 }
 
 nav {
-  display: flex;
-  gap: 35px;
+    display: flex;
+    gap: 22px;
 }
 
 nav a {
-  color: var(--dark);
-  text-decoration: none;
-  font-size: 19px;
-  transition: .3s;
+    text-decoration: none;
+    color: #663344;
+    font-size: 17px;
+    transition: .3s;
 }
 
-nav a:hover,
-nav a.active {
-  color: var(--red);
+nav a:hover {
+    color: #e45d87;
 }
+
+/* GENERAL SECTIONS */
 
 section {
-  min-height: 100vh;
-  padding: 120px 8% 75px;
-  position: relative;
+    min-height: 85vh;
+    padding: 110px 9% 75px;
+    scroll-margin-top: 65px;
 }
 
-.hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  background:
-    radial-gradient(circle at 75% 45%, #ffcbd5 0, transparent 38%),
-    linear-gradient(120deg, #fff8f7, #ffe9ed);
-  overflow: hidden;
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    color: var(--red);
+    margin-bottom: 35px;
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  border-radius: 50%;
-  background: #f8bdca55;
-  right: 8%;
-  top: 18%;
-  filter: blur(5px);
+.highlight {
+    color: #dc6489;
+}
+
+/* HOME */
+
+#home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, #fff8f5, #fce0e9);
 }
 
 .hero-text {
-  position: relative;
-  z-index: 2;
-  max-width: 550px;
-  animation: enterLeft 1.2s ease both;
+    max-width: 520px;
 }
 
-.small {
-  color: var(--red);
-  letter-spacing: 6px;
-  font-size: 17px;
+.hero-text h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    color: var(--red);
+    margin-bottom: 15px;
 }
 
-h1 {
-  font-size: clamp(55px, 7vw, 95px);
-  margin: 22px 0;
-  line-height: 1.05;
-}
-
-h1 span, h2 span {
-  color: var(--red);
+.hero-text h2 {
+    font-size: 27px;
+    color: #d45b82;
+    margin-bottom: 20px;
 }
 
 .hero-text p {
-  font-size: 23px;
-  line-height: 1.55;
-  max-width: 530px;
-  color: #665358;
+    font-size: 19px;
+    line-height: 1.7;
 }
 
-.btn {
-  display: inline-block;
-  padding: 16px 34px;
-  margin-top: 30px;
-  background: var(--red);
-  color: white;
-  text-decoration: none;
-  border-radius: 35px;
-  font-size: 20px;
-  box-shadow: 0 10px 25px #bd173844;
-  transition: .35s;
+.main-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 28px;
+    border-radius: 30px;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    transition: .3s;
 }
 
-.btn:hover {
-  transform: translateY(-7px) scale(1.04);
-  background: #8e0e2b;
+.main-button:hover {
+    background: #e45d87;
+    transform: translateY(-4px);
 }
 
 .hero-character {
-  width: 48%;
-  max-width: 570px;
-  height: 75vh;
-  object-fit: contain;
-  position: relative;
-  z-index: 2;
-  animation: anyaFloat 3s ease-in-out infinite;
-  filter: drop-shadow(0 18px 20px #c65b7650);
+    width: min(340px, 80vw);
+    animation: heroFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 12px 12px #a94d6740);
 }
 
-.sparkle {
-  position: absolute;
-  color: var(--red);
-  font-size: 45px;
-  animation: sparkle 1.5s ease-in-out infinite alternate;
+@keyframes heroFloat {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-18px) rotate(2deg); }
 }
 
-.sparkle.one {
-  right: 5%;
-  top: 22%;
+/* ABOUT */
+
+#about {
+    background: #fff;
 }
 
-.sparkle.two {
-  right: 45%;
-  bottom: 18%;
+.about-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 25px;
+    background: #fff1f5;
+    box-shadow: 0 8px 25px #dca2b633;
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.8;
 }
 
-@keyframes enterLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-80px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+/* SKILLS */
+
+#skills {
+    background: #fff6f8;
 }
 
-@keyframes anyaFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(-2deg);
-  }
-  50% {
-    transform: translateY(-22px) rotate(2deg);
-  }
+.skill-container,
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 22px;
+    max-width: 1050px;
+    margin: auto;
 }
 
-@keyframes sparkle {
-  from {
-    opacity: .25;
-    transform: scale(.7) rotate(0);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.2) rotate(25deg);
-  }
+.skill-card,
+.project-card {
+    padding: 28px 20px;
+    border-radius: 20px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 5px 18px #c77b9230;
+    transition: .3s;
 }
 
-h2 {
-  font-size: clamp(42px, 5vw, 65px);
-  margin-bottom: 25px;
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 10px 25px #c77b9255;
 }
 
-.content {
-  max-width: 850px;
-  font-size: 23px;
-  line-height: 1.8;
-  color: #66565a;
+.skill-card h3,
+.project-card h3 {
+    color: var(--red);
+    margin-bottom: 12px;
+    font-size: 22px;
 }
 
-.about {
-  background: #fff0f2;
+.skill-card p,
+.project-card p {
+    line-height: 1.6;
+    font-size: 17px;
 }
 
-.skills,
-.projects {
-  background: #fff9f8;
+/* PROJECTS */
+
+#projects {
+    background: #fff;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
-  margin-top: 40px;
+.project-card {
+    cursor: pointer;
 }
 
-.card {
-  position: relative;
-  overflow: hidden;
-  padding: 35px 28px;
-  border: 1px solid #f5c8d1;
-  background: #fff;
-  border-radius: 25px;
-  min-height: 210px;
-  transition: .4s;
-  box-shadow: 0 8px 25px #d66a7910;
+.project-card button {
+    margin-top: 15px;
+    padding: 9px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #f3b5c8;
+    color: #612b3d;
+    cursor: pointer;
+    font-size: 15px;
 }
 
-.card:hover {
-  transform: translateY(-12px);
-  box-shadow: 0 18px 35px #d66a7930;
-  border-color: var(--red);
+.project-card button:hover {
+    background: #e98ba8;
 }
 
-.card h3 {
-  font-size: 28px;
-  color: var(--red);
-  margin-bottom: 15px;
+/* LEARNING JOURNEY */
+
+#journey {
+    background: #fff0f5;
 }
 
-.card p {
-  font-size: 19px;
-  line-height: 1.6;
-  color: #68585c;
+.timeline {
+    max-width: 750px;
+    margin: auto;
 }
 
-.card-icon {
-  font-size: 35px;
-  margin-bottom: 15px;
+.timeline-item {
+    background: white;
+    padding: 22px;
+    margin: 18px 0;
+    border-left: 6px solid #e88da8;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #c77b9225;
 }
 
-.mini-anya {
-  position: absolute;
-  width: 105px;
-  height: 105px;
-  object-fit: contain;
-  right: -8px;
-  bottom: -12px;
-  animation: miniBounce 2s ease-in-out infinite;
+.timeline-item h3 {
+    color: var(--red);
+    margin-bottom: 8px;
 }
 
-@keyframes miniBounce {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+/* GOALS */
+
+#goals {
+    background: white;
 }
 
-.contact {
-  text-align: center;
-  min-height: 75vh;
-  background: #fff0f2;
+.goal-box {
+    max-width: 800px;
+    margin: auto;
+    background: #fff0f5;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    line-height: 1.9;
+    font-size: 19px;
 }
 
-.contact .content {
-  margin: auto;
+/* CONTACT */
+
+#contact {
+    min-height: 65vh;
+    text-align: center;
+    background: linear-gradient(135deg, #fce0e9, #fff8f5);
 }
 
-.contact-anya {
-  display: block;
-  width: 190px;
-  height: 190px;
-  object-fit: contain;
-  margin: 20px auto 0;
-  animation: anyaFloat 3s ease-in-out infinite;
+#contact p {
+    font-size: 20px;
+    line-height: 1.8;
 }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #a70e32;
-  color: white;
-  font-size: 17px;
-}
+/* MOVING ANYA */
 
-/* Moving Anya character */
 #anya-runner {
-  position: fixed;
-  z-index: 15;
-  width: 125px;
-  height: 145px;
-  object-fit: contain;
-  bottom: 8px;
-  left: 15px;
-  pointer-events: none;
-  filter: drop-shadow(0 5px 8px #a70e3240);
-  animation: runnerWalk .55s ease-in-out infinite alternate;
-  transition: left .18s linear;
+    position: fixed;
+    bottom: 8px;
+    left: 0;
+    width: 115px;
+    z-index: 90;
+    cursor: pointer;
+    transform: translateX(-150px);
+    animation: runnerBounce .55s ease-in-out infinite alternate;
+    filter: drop-shadow(0 5px 5px #9b405555);
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+@keyframes runnerBounce {
+    from { margin-bottom: 0; }
+    to { margin-bottom: 12px; }
+}
+
+/* ADVENTURE ACTIONS */
+
+#anya-runner.jumping {
+    animation: jumpAction .65s ease-in-out;
+}
+
+@keyframes jumpAction {
+    0%,100% { transform: translateY(0) rotate(0); }
+    40% { transform: translateY(-115px) rotate(-10deg); }
+    70% { transform: translateY(-80px) rotate(10deg); }
+}
+
+#anya-runner.surprised {
+    animation: surpriseAction .7s ease-in-out;
+}
+
+@keyframes surpriseAction {
+    0%,100% { transform: scale(1); }
+    30% { transform: scale(1.25) rotate(-12deg); }
+    60% { transform: scale(.9) rotate(12deg); }
+}
+
+#anya-runner.celebrating {
+    animation: celebrateAction .8s ease-in-out;
+}
+
+@keyframes celebrateAction {
+    0%,100% { transform: translateY(0) rotate(0); }
+    25% { transform: translateY(-65px) rotate(-18deg); }
+    50% { transform: translateY(-95px) rotate(18deg); }
+    75% { transform: translateY(-45px) rotate(-12deg); }
 }
 
 #anya-runner.running {
-  animation: runnerRun .2s ease-in-out infinite alternate;
+    animation: runAction .25s ease-in-out infinite alternate;
 }
 
-@keyframes runnerWalk {
-  from { transform: translateY(0) rotate(-2deg); }
-  to { transform: translateY(-8px) rotate(2deg); }
+@keyframes runAction {
+    from { transform: translateY(0) rotate(-5deg); }
+    to { transform: translateY(-10px) rotate(5deg); }
 }
 
-@keyframes runnerRun {
-  from { transform: translateY(0) rotate(-5deg) scale(1); }
-  to { transform: translateY(-13px) rotate(5deg) scale(1.04); }
+/* SPEECH BUBBLE */
+
+#anya-message {
+    position: fixed;
+    bottom: 125px;
+    left: 110px;
+    z-index: 110;
+    background: white;
+    color: #9d2547;
+    padding: 12px 17px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px #9d254733;
+    font-size: 16px;
+    max-width: 210px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: .3s;
+    pointer-events: none;
 }
 
-/* Scroll reveal */
+#anya-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* SPARKLES */
+
+.sparkle {
+    position: fixed;
+    z-index: 80;
+    pointer-events: none;
+    font-size: 22px;
+    animation: sparkleMove 1s ease-out forwards;
+}
+
+@keyframes sparkleMove {
+    0% { opacity: 1; transform: scale(.4) translateY(0); }
+    100% { opacity: 0; transform: scale(1.5) translateY(-55px); }
+}
+
+/* REVEAL */
+
 .reveal {
-  opacity: 0;
-  transform: translateY(65px);
-  transition: opacity 1s ease, transform 1s ease;
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s;
 }
 
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-@media(max-width: 750px) {
-  header {
-    height: auto;
-    min-height: 75px;
-    padding: 12px 5%;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+/* MOBILE */
 
-  .logo {
-    font-size: 27px;
-  }
+@media(max-width: 700px) {
+    header {
+        padding: 13px 4%;
+        flex-direction: column;
+        gap: 10px;
+    }
 
-  nav {
-    gap: 13px;
-    flex-wrap: wrap;
-  }
+    nav {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 
-  nav a {
-    font-size: 14px;
-  }
+    nav a {
+        font-size: 14px;
+    }
 
-  .hero {
-    flex-direction: column;
-    text-align: center;
-    padding-top: 145px;
-  }
+    section {
+        padding: 135px 6% 65px;
+    }
 
-  .hero-character {
-    width: 90%;
-    height: 48vh;
-  }
+    #home {
+        text-align: center;
+        padding-top: 160px;
+    }
 
-  .hero-text p {
-    font-size: 19px;
-  }
+    .hero-character {
+        width: 240px;
+    }
 
-  section {
-    padding-left: 7%;
-    padding-right: 7%;
-  }
+    .section-title {
+        font-size: 32px;
+    }
 
-  #anya-runner {
-    width: 85px;
-    height: 100px;
-  }
+    #anya-runner {
+        width: 85px;
+    }
 
-  .mini-anya {
-    width: 80px;
-    height: 80px;
-  }
+    #anya-message {
+        left: 85px;
+        bottom: 95px;
+        font-size: 14px;
+    }
 }
+
+/* ACCESSIBILITY */
 
 @media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- Anya moving character -->
-<img id="anya-runner" src="./Anya.png" alt="Anya">
-
 <header>
-  <div class="logo">AMREEN.</div>
-  <nav>
-    <a href="#home" class="active">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <div class="logo">AMREEN.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a href="#goals">Goals</a>
+        <a href="#contact">Contact</a>
+    </nav>
 </header>
 
 <!-- HOME -->
-<section class="hero" id="home">
 
-  <div class="hero-text">
-    <div class="small">WELCOME TO MY WORLD</div>
+<section id="home">
+    <div class="hero-text reveal">
+        <h2>Hello, welcome to my world!</h2>
+        <h1>I'm <span class="highlight">Amreen</span></h1>
 
-    <h1>I'm <span>Amreen.</span></h1>
+        <h2>Creative Learner | Aspiring Developer</h2>
 
-    <p>
-      A creative developer exploring technology,
-      building digital experiences and turning
-      imaginative ideas into reality.
-    </p>
+        <p>
+            I enjoy exploring technology, building creative digital
+            projects and learning new skills. Every new idea is
+            another adventure in my journey!
+        </p>
 
-    <a href="#about" class="btn">Explore My World　›</a>
-  </div>
+        <a href="#projects" class="main-button">
+            Explore My Projects
+        </a>
+    </div>
 
-  <img
-    class="hero-character"
-    src="./Anya.png"
-    alt="Anya character"
-  >
-
-  <div class="sparkle one">✦</div>
-  <div class="sparkle two">✧</div>
+    <img src="./Anya.png"
+         class="hero-character"
+         alt="Anya character">
 </section>
 
 <!-- ABOUT -->
-<section class="about reveal" id="about">
-  <h2>My <span>Story</span></h2>
 
-  <div class="content">
-    I'm a student and aspiring developer who enjoys
-    learning programming, experimenting with creative
-    technologies and building projects.
+<section id="about">
+    <h2 class="section-title reveal">About Me</h2>
 
-    <br><br>
+    <div class="about-box reveal">
+        <p>
+            Hello! I'm Amreen, an aspiring developer who enjoys
+            discovering how technology works.
+        </p>
 
-    My journey is about curiosity, creativity and
-    continuously discovering what I can create.
-  </div>
+        <p>
+            I am learning programming, web development,
+            artificial intelligence and cybersecurity.
+            I enjoy experimenting with ideas and turning
+            them into small digital projects.
+        </p>
 
-  <img class="mini-anya" src="./Anya.png" alt="Anya decoration">
+        <p>
+            My goal is to keep learning, improve my skills
+            and create useful and creative solutions.
+        </p>
+    </div>
 </section>
 
 <!-- SKILLS -->
-<section class="skills reveal" id="skills">
-  <h2>My <span>Skills</span></h2>
 
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">💻</div>
-      <h3>Python</h3>
-      <p>Learning programming and problem solving.</p>
-    </div>
+<section id="skills">
+    <h2 class="section-title reveal">My Skills & Interests</h2>
 
-    <div class="card">
-      <div class="card-icon">🎨</div>
-      <h3>Web Design</h3>
-      <p>Creating websites with HTML, CSS and JavaScript.</p>
-    </div>
+    <div class="skill-container">
 
-    <div class="card">
-      <div class="card-icon">⚡</div>
-      <h3>Java</h3>
-      <p>Exploring object-oriented programming.</p>
-    </div>
+        <div class="skill-card reveal">
+            <h3>Python</h3>
+            <p>Learning programming fundamentals and building simple applications.</p>
+        </div>
 
-    <div class="card">
-      <div class="card-icon">✨</div>
-      <h3>Creative Ideas</h3>
-      <p>Turning concepts into digital projects.</p>
+        <div class="skill-card reveal">
+            <h3>Java</h3>
+            <p>Exploring object-oriented programming and Java basics.</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <h3>HTML & CSS</h3>
+            <p>Creating and styling responsive websites.</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <h3>JavaScript</h3>
+            <p>Learning interactive website development.</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <h3>SQL & DBMS</h3>
+            <p>Exploring databases and data management.</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <h3>Artificial Intelligence</h3>
+            <p>Discovering AI tools and beginner-level data science.</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <h3>Cybersecurity</h3>
+            <p>Learning cybersecurity fundamentals and safe practices.</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <h3>Creative Design</h3>
+            <p>Enjoying creative ideas and digital experiences.</p>
+        </div>
+
     </div>
-  </div>
 </section>
 
 <!-- PROJECTS -->
-<section class="projects reveal" id="projects">
-  <h2>My <span>Projects</span></h2>
 
-  <div class="cards">
-    <div class="card">
-      <div class="card-icon">🎮</div>
-      <h3>Shadow Chase</h3>
-      <p>An original adventure game concept.</p>
-      <img class="mini-anya" src="./Anya.png" alt="Anya">
-    </div>
+<section id="projects">
+    <h2 class="section-title reveal">My Projects</h2>
 
-    <div class="card">
-      <div class="card-icon">🌸</div>
-      <h3>Quote Generator</h3>
-      <p>A web application that displays inspirational quotes.</p>
-      <img class="mini-anya" src="./Anya.png" alt="Anya">
-    </div>
+    <div class="project-container">
 
-    <div class="card">
-      <div class="card-icon">📊</div>
-      <h3>Availability Tracker</h3>
-      <p>A project for tracking team availability.</p>
-      <img class="mini-anya" src="./Anya.png" alt="Anya">
+        <div class="project-card reveal">
+            <h3>Quote Generator</h3>
+            <p>
+                A web application that displays inspiring quotes
+                and keeps a history of generated quotes.
+            </p>
+            <button onclick="projectAction('Quote Generator')">
+                Explore
+            </button>
+        </div>
+
+        <div class="project-card reveal">
+            <h3>Team Availability Tracker</h3>
+            <p>
+                A project designed to help track team availability
+                and manage status information.
+            </p>
+            <button onclick="projectAction('Team Availability Tracker')">
+                Explore
+            </button>
+        </div>
+
+        <div class="project-card reveal">
+            <h3>Shadow Chase: Lost Kingdom</h3>
+            <p>
+                An original adventure game concept currently
+                in development.
+            </p>
+            <button onclick="projectAction('Shadow Chase: Lost Kingdom')">
+                Explore
+            </button>
+        </div>
+
+        <div class="project-card reveal">
+            <h3>Creative Portfolio</h3>
+            <p>
+                A personal portfolio website featuring
+                my learning journey and creative interests.
+            </p>
+            <button onclick="projectAction('Creative Portfolio')">
+                Explore
+            </button>
+        </div>
+
     </div>
-  </div>
+</section>
+
+<!-- LEARNING JOURNEY -->
+
+<section id="journey">
+    <h2 class="section-title reveal">My Learning Journey</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item reveal">
+            <h3>01. Programming Fundamentals</h3>
+            <p>Learning the basics of Python, Java and logical thinking.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <h3>02. Web Development</h3>
+            <p>Exploring HTML, CSS, JavaScript and website creation.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <h3>03. Database Management</h3>
+            <p>Learning SQL, database concepts and data handling.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <h3>04. AI & Data Science</h3>
+            <p>Experimenting with AI tools, Python libraries and data analysis.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <h3>05. Cybersecurity</h3>
+            <p>Discovering security concepts and responsible digital practices.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <h3>06. Game Development</h3>
+            <p>Exploring Godot and developing an original game concept.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GOALS -->
+
+<section id="goals">
+    <h2 class="section-title reveal">My Goals</h2>
+
+    <div class="goal-box reveal">
+        <p>
+            My journey is just beginning!
+        </p>
+
+        <p>
+            I want to strengthen my programming knowledge,
+            develop meaningful projects, explore new technologies
+            and gain practical experience.
+        </p>
+
+        <p>
+            I believe every challenge is an opportunity
+            to learn something new.
+        </p>
+    </div>
 </section>
 
 <!-- CONTACT -->
-<section class="contact reveal" id="contact">
-  <h2>Let's <span>Connect</span></h2>
 
-  <p class="content">
-    Thank you for exploring my creative world.
-    Let's create something meaningful!
-  </p>
+<section id="contact">
+    <h2 class="section-title reveal">Let's Connect!</h2>
 
-  <a class="btn" href="mailto:">Contact Me　›</a>
+    <p class="reveal">
+        Thank you for visiting my creative world.
+    </p>
 
-  <img class="contact-anya" src="./Anya.png" alt="Anya">
+    <p class="reveal">
+        Keep exploring. Keep learning. Keep creating!
+    </p>
+
+    <a href="#home" class="main-button">
+        Back to Home
+    </a>
 </section>
 
-<footer>
-  ♥　© 2026 AMREEN. | Created with creativity and code.　♥
-</footer>
+<!-- MOVING ANYA -->
+
+<div id="anya-message">Hi! Welcome to my adventure!</div>
+
+<img src="./Anya.png"
+     id="anya-runner"
+     alt="Click Anya to see an adventure action"
+     title="Click me for an adventure!">
 
 <script>
-// Reveal sections on scrolling
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-    }
-  });
-}, { threshold: 0.15 });
 
-document.querySelectorAll(".reveal").forEach(section => {
-  observer.observe(section);
-});
+/* ANYA ELEMENTS */
 
-// Anya movement based on page scrolling
 const anya = document.getElementById("anya-runner");
+const message = document.getElementById("anya-message");
 
+let messageTimer;
+let actionTimer;
 let lastScroll = 0;
-let scrollTimer;
+let currentX = -150;
+let direction = 1;
+let actionLocked = false;
 
-function moveAnya() {
-  const currentScroll = window.scrollY;
+/* SHOW ANYA MESSAGE */
 
-  const maxScroll =
-    document.documentElement.scrollHeight - window.innerHeight;
+function say(text) {
+    message.textContent = text;
+    message.classList.add("show");
 
-  const progress = maxScroll > 0
-    ? currentScroll / maxScroll
-    : 0;
+    clearTimeout(messageTimer);
 
-  const maxLeft = Math.max(
-    15,
-    window.innerWidth - anya.offsetWidth - 15
-  );
-
-  anya.style.left =
-    (15 + progress * (maxLeft - 15)) + "px";
-
-  if (Math.abs(currentScroll - lastScroll) > 2) {
-    anya.classList.add("running");
-  }
-
-  clearTimeout(scrollTimer);
-
-  scrollTimer = setTimeout(() => {
-    anya.classList.remove("running");
-  }, 350);
-
-  lastScroll = currentScroll;
+    messageTimer = setTimeout(() => {
+        message.classList.remove("show");
+    }, 2300);
 }
 
-window.addEventListener("scroll", moveAnya);
+/* CREATE SPARKLES */
+
+function createSparkles() {
+    const rect = anya.getBoundingClientRect();
+
+    for (let i = 0; i < 5; i++) {
+        const sparkle = document.createElement("div");
+
+        sparkle.className = "sparkle";
+        sparkle.textContent = ["✨", "⭐", "💗"][i % 3];
+
+        sparkle.style.left =
+            (rect.left + Math.random() * rect.width) + "px";
+
+        sparkle.style.top =
+            (rect.top + Math.random() * rect.height) + "px";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 1000);
+    }
+}
+
+/* RUN ACTION */
+
+function runAction() {
+    anya.className = "running";
+    say("Adventure time! Let's go!");
+    createSparkles();
+
+    setTimeout(() => {
+        anya.className = "";
+    }, 1300);
+}
+
+/* JUMP ACTION */
+
+function jumpAction() {
+    if (actionLocked) return;
+
+    actionLocked = true;
+    anya.className = "jumping";
+
+    say("Yay! Look at me jump!");
+    createSparkles();
+
+    setTimeout(() => {
+        anya.className = "";
+        actionLocked = false;
+    }, 750);
+}
+
+/* SURPRISE ACTION */
+
+function surpriseAction() {
+    if (actionLocked) return;
+
+    actionLocked = true;
+    anya.className = "surprised";
+
+    say("Whoa! What's that?");
+    createSparkles();
+
+    setTimeout(() => {
+        anya.className = "";
+        actionLocked = false;
+    }, 800);
+}
+
+/* CELEBRATE ACTION */
+
+function celebrateAction() {
+    if (actionLocked) return;
+
+    actionLocked = true;
+    anya.className = "celebrating";
+
+    say("We did it! Amazing!");
+    createSparkles();
+
+    setTimeout(() => {
+        anya.className = "";
+        actionLocked = false;
+    }, 900);
+}
+
+/* AUTOMATIC ADVENTURE ACTIONS */
+
+function randomAdventure() {
+    const actions = [
+        runAction,
+        jumpAction,
+        surpriseAction,
+        celebrateAction
+    ];
+
+    const chosenAction =
+        actions[Math.floor(Math.random() * actions.length)];
+
+    chosenAction();
+}
+
+function startAutomaticActions() {
+    actionTimer = setInterval(() => {
+        if (!actionLocked) {
+            randomAdventure();
+        }
+    }, 7500);
+}
+
+/* CLICK ANYA FOR ACTIONS */
+
+anya.addEventListener("click", () => {
+    const actions = [
+        jumpAction,
+        surpriseAction,
+        celebrateAction,
+        runAction
+    ];
+
+    const chosenAction =
+        actions[Math.floor(Math.random() * actions.length)];
+
+    chosenAction();
+});
+
+/* PROJECT BUTTON ACTION */
+
+function projectAction(projectName) {
+    surpriseAction();
+    say("Wow! Let's explore " + projectName + "!");
+}
+
+/* MOVE ANYA WITH SCROLLING */
+
+function moveAnya() {
+    const maxX = window.innerWidth - anya.offsetWidth;
+
+    currentX = (window.scrollY * 0.65) % (maxX + 150);
+
+    if (currentX > maxX) {
+        direction = -1;
+        currentX = maxX;
+    } else {
+        direction = 1;
+    }
+
+    anya.style.left = currentX + "px";
+    anya.style.transform =
+        direction < 0 ? "scaleX(-1)" : "scaleX(1)";
+}
+
+/* SCROLL REACTIONS */
+
+window.addEventListener("scroll", () => {
+    moveAnya();
+
+    const currentScroll = window.scrollY;
+
+    if (currentScroll > lastScroll + 15) {
+        anya.classList.add("running");
+    } else if (currentScroll < lastScroll - 15) {
+        anya.classList.add("running");
+    }
+
+    clearTimeout(window.scrollActionTimer);
+
+    window.scrollActionTimer = setTimeout(() => {
+        anya.className = "";
+    }, 500);
+
+    lastScroll = currentScroll;
+
+    /* CONTACT SECTION CELEBRATION */
+
+    const contact = document.getElementById("contact");
+    const rect = contact.getBoundingClientRect();
+
+    if (rect.top < window.innerHeight * 0.6 &&
+        rect.bottom > 0 &&
+        !window.contactCelebrated) {
+
+        window.contactCelebrated = true;
+        celebrateAction();
+    }
+});
+
+/* REVEAL ELEMENTS WHILE SCROLLING */
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+/* WELCOME ACTION */
+
+window.addEventListener("load", () => {
+    moveAnya();
+
+    say("Hi! Welcome to my adventure!");
+
+    setTimeout(() => {
+        runAction();
+    }, 1500);
+
+    startAutomaticActions();
+});
+
+/* WINDOW RESIZE */
+
 window.addEventListener("resize", moveAnya);
 
-moveAnya();
-
-// Active navigation link
-const navLinks = document.querySelectorAll("nav a");
-
-const sectionObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      navLinks.forEach(link => {
-        link.classList.toggle(
-          "active",
-          link.getAttribute("href") === "#" + entry.target.id
-        );
-      });
-    }
-  });
-}, { threshold: 0.5 });
-
-document.querySelectorAll("section[id]").forEach(section => {
-  sectionObserver.observe(section);
-});
 </script>
 
 </body>
