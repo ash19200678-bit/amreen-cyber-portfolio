@@ -29,7 +29,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(255,255,255,.92);
+  background: rgba(255,255,255,.94);
   z-index: 10;
   border-bottom: 1px solid #f2dada;
 }
@@ -46,6 +46,7 @@ nav a {
   text-decoration: none;
   margin-left: 25px;
   font-size: 17px;
+  transition: .3s;
 }
 
 nav a:hover {
@@ -231,18 +232,91 @@ footer {
   transform: translateY(0);
 }
 
+/* RAIKEN MOVEMENT */
+#raiken-runner {
+  position: fixed;
+  z-index: 8;
+  bottom: 15px;
+  left: 15px;
+  width: clamp(100px, 14vw, 175px);
+  max-height: 190px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 0 15px #c8102e55);
+  transition: left .18s linear;
+  animation: raikenWalk .65s ease-in-out infinite alternate;
+}
+
+#raiken-runner.running {
+  animation: raikenRun .22s ease-in-out infinite alternate;
+}
+
+@keyframes raikenWalk {
+  from { transform: translateY(0) rotate(-2deg); }
+  to { transform: translateY(-9px) rotate(2deg); }
+}
+
+@keyframes raikenRun {
+  from { transform: translateY(0) rotate(-5deg) scale(1); }
+  to { transform: translateY(-15px) rotate(5deg) scale(1.04); }
+}
+
 @media(max-width: 750px) {
-  header { padding: 15px 5%; }
-  nav a { margin-left: 10px; font-size: 14px; }
-  .hero { flex-direction: column; text-align: center; padding-top: 140px; }
-  .character-area { width: 85%; }
-  .character { max-height: 55vh; }
-  section { padding-left: 7%; padding-right: 7%; }
+  header {
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 14px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 140px;
+  }
+
+  .character-area {
+    width: 85%;
+  }
+
+  .character {
+    max-height: 55vh;
+  }
+
+  section {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  #raiken-runner {
+    width: 95px;
+    bottom: 8px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<!-- Moving Raiken character -->
+<img
+  id="raiken-runner"
+  src="./Raiken_%20The%20Crimson%20Volt%20Character%20Sheet.png"
+  alt="Raiken - The Crimson Volt"
+  onerror="this.onerror=null;this.src='./raiken.png';"
+>
 
 <header>
   <div class="logo">AMREEN.</div>
@@ -269,10 +343,12 @@ footer {
 
   <div class="character-area">
     <div class="lightning one">ϟ</div>
-    <img class="character"
+    <img
+      class="character"
       src="./Raiken_%20The%20Crimson%20Volt%20Character%20Sheet.png"
       alt="Raiken - The Crimson Volt"
-      onerror="this.onerror=null;this.src='./raiken.png';">
+      onerror="this.onerror=null;this.src='./raiken.png';"
+    >
     <div class="lightning two">ϟ</div>
   </div>
 </section>
@@ -292,19 +368,40 @@ footer {
 <section class="reveal" id="skills">
   <h2>My <span>Skills</span></h2>
   <div class="skills-grid">
-    <div class="item"><h3>Python</h3><p>Learning programming and problem solving.</p></div>
-    <div class="item"><h3>Web Design</h3><p>Creating websites with HTML, CSS and JavaScript.</p></div>
-    <div class="item"><h3>Java</h3><p>Exploring object-oriented programming.</p></div>
-    <div class="item"><h3>Creative Ideas</h3><p>Turning concepts into digital projects.</p></div>
+    <div class="item">
+      <h3>Python</h3>
+      <p>Learning programming and problem solving.</p>
+    </div>
+    <div class="item">
+      <h3>Web Design</h3>
+      <p>Creating websites with HTML, CSS and JavaScript.</p>
+    </div>
+    <div class="item">
+      <h3>Java</h3>
+      <p>Exploring object-oriented programming.</p>
+    </div>
+    <div class="item">
+      <h3>Creative Ideas</h3>
+      <p>Turning concepts into digital projects.</p>
+    </div>
   </div>
 </section>
 
 <section class="projects reveal" id="projects">
   <h2>My <span>Projects</span></h2>
   <div class="projects-grid">
-    <div class="item"><h3>Shadow Chase</h3><p>An original adventure game concept.</p></div>
-    <div class="item"><h3>Quote Generator</h3><p>A web application that displays inspirational quotes.</p></div>
-    <div class="item"><h3>Availability Tracker</h3><p>A project for tracking team availability.</p></div>
+    <div class="item">
+      <h3>Shadow Chase</h3>
+      <p>An original adventure game concept.</p>
+    </div>
+    <div class="item">
+      <h3>Quote Generator</h3>
+      <p>A web application that displays inspirational quotes.</p>
+    </div>
+    <div class="item">
+      <h3>Availability Tracker</h3>
+      <p>A project for tracking team availability.</p>
+    </div>
   </div>
 </section>
 
@@ -322,6 +419,7 @@ footer {
 </footer>
 
 <script>
+// Reveal sections when they enter the screen
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -333,6 +431,48 @@ const observer = new IntersectionObserver(entries => {
 document.querySelectorAll(".reveal").forEach(section => {
   observer.observe(section);
 });
+
+// Raiken moves across the screen as the visitor scrolls
+const raiken = document.getElementById("raiken-runner");
+
+let lastScroll = 0;
+let scrollTimer;
+
+function moveRaiken() {
+  const currentScroll = window.scrollY;
+
+  const maxScroll =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = maxScroll > 0
+    ? currentScroll / maxScroll
+    : 0;
+
+  const maxLeft = Math.max(
+    15,
+    window.innerWidth - raiken.offsetWidth - 15
+  );
+
+  raiken.style.left =
+    (15 + progress * (maxLeft - 15)) + "px";
+
+  if (Math.abs(currentScroll - lastScroll) > 2) {
+    raiken.classList.add("running");
+  }
+
+  clearTimeout(scrollTimer);
+
+  scrollTimer = setTimeout(() => {
+    raiken.classList.remove("running");
+  }, 350);
+
+  lastScroll = currentScroll;
+}
+
+window.addEventListener("scroll", moveRaiken);
+window.addEventListener("resize", moveRaiken);
+
+moveRaiken();
 </script>
 
 </body>
