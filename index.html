@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fff4f7">
-
 <title>AMREEN | Secret Agent of Creativity</title>
 
 <style>
@@ -253,42 +252,6 @@ section {
   color: var(--pink-dark);
 }
 
-.mission-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.mission-card {
-  background: white;
-  border: 1px solid #f5dce5;
-  border-radius: 22px;
-  padding: 28px 22px;
-  text-align: center;
-  transition: .3s;
-  box-shadow: 0 8px 25px #8e5b7010;
-}
-
-.mission-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--pink);
-}
-
-.mission-card .emoji {
-  font-size: 35px;
-  margin-bottom: 13px;
-}
-
-.mission-card h3 {
-  margin-bottom: 10px;
-}
-
-.mission-card p {
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.8;
-}
-
 .skills {
   background: #fff0f5;
 }
@@ -470,7 +433,7 @@ footer {
   font-size: 13px;
 }
 
-/* Anya corner mascot */
+/* CORNER MASCOT */
 
 #anya-mascot {
   position: fixed;
@@ -480,6 +443,7 @@ footer {
   width: 115px;
   cursor: pointer;
   text-align: center;
+  outline: none;
 }
 
 #anya-mascot img {
@@ -495,39 +459,14 @@ footer {
   filter: drop-shadow(0 0 12px #ed83a7);
 }
 
+#anya-mascot:focus-visible {
+  outline: 3px solid var(--pink-dark);
+  border-radius: 15px;
+}
+
 @keyframes mascotBounce {
   0%,100% { transform: translateY(0) rotate(-3deg); }
   50% { transform: translateY(-12px) rotate(3deg); }
-}
-
-#anya-mascot.jump img {
-  animation: mascotJump .7s ease;
-}
-
-@keyframes mascotJump {
-  0%,100% { transform: translateY(0) rotate(0); }
-  35% { transform: translateY(-55px) rotate(-12deg); }
-  65% { transform: translateY(-25px) rotate(12deg); }
-}
-
-#anya-mascot.celebrate img {
-  animation: mascotCelebrate .9s ease;
-}
-
-@keyframes mascotCelebrate {
-  0%,100% { transform: scale(1) rotate(0); }
-  25% { transform: scale(1.2) rotate(-15deg); }
-  50% { transform: scale(1.2) rotate(15deg); }
-  75% { transform: scale(1.1) rotate(-10deg); }
-}
-
-#anya-mascot.surprise img {
-  animation: mascotSurprise .6s ease;
-}
-
-@keyframes mascotSurprise {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.25) rotate(8deg); }
 }
 
 .speech {
@@ -551,8 +490,8 @@ footer {
 .sparkle {
   position: fixed;
   pointer-events: none;
-  z-index: 150;
-  color: var(--pink);
+  z-index: 250;
+  color: var(--pink-dark);
   font-size: 23px;
   animation: sparkleOut 1s forwards;
 }
@@ -600,10 +539,6 @@ footer {
     width: 260px;
     height: 260px;
   }
-
-  .mission-grid {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 @media(max-width: 650px) {
@@ -635,7 +570,6 @@ footer {
     padding: 70px 6%;
   }
 
-  .mission-grid,
   .project-grid {
     grid-template-columns: 1fr;
   }
@@ -666,10 +600,7 @@ footer {
 
 <nav>
   <a class="logo" href="#home">AMREEN ✦</a>
-
-  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
-    ☰
-  </button>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
 
   <div class="nav-links" id="navLinks">
     <a href="#home">Home</a>
@@ -681,17 +612,13 @@ footer {
   </div>
 </nav>
 
-<!-- HOME / MAIN ANYA CHARACTER -->
+<!-- HOME -->
 
 <section class="hero" id="home">
-
   <div class="hero-content reveal">
-
     <div class="mission-tag">✦ SECRET MISSION: BUILD MY FUTURE ✦</div>
 
-    <h1>
-      Hey, I'm <span>Amreen!</span> ✨
-    </h1>
+    <h1>Hey, I'm <span>Amreen!</span> ✨</h1>
 
     <p>
       A curious learner, creative thinker and technology explorer.
@@ -704,27 +631,18 @@ footer {
       <a href="#projects" class="btn">Start My Mission 🚀</a>
       <a href="#about" class="btn btn-outline">Discover My Story</a>
     </div>
-
   </div>
 
   <div class="hero-image reveal">
-    <img src="./Anya.png"
-         alt="Anya-inspired anime character"
-         onerror="this.style.display='none'">
-
-    <div class="hero-caption">
-      Waku Waku! ✨
-    </div>
+    <img src="./Anya.png" alt="Anya-inspired anime character">
+    <div class="hero-caption">Waku Waku! ✨</div>
   </div>
-
 </section>
 
 <!-- ABOUT -->
 
 <section class="about" id="about">
-
   <h2 class="section-title reveal">My Secret Profile 🕵️</h2>
-
   <p class="section-subtitle reveal">
     Every explorer has a story. Here's a little about mine!
   </p>
@@ -742,19 +660,15 @@ footer {
     another opportunity to learn something new.
 
     <br><br>
-
     <strong>My motto:</strong>
     A little creativity, a lot of curiosity and endless possibilities! 💗
   </div>
-
 </section>
 
 <!-- SKILLS -->
 
 <section class="skills" id="skills">
-
   <h2 class="section-title reveal">My Special Abilities 🌟</h2>
-
   <p class="section-subtitle reveal">
     Skills I'm learning, practising and exploring on my technology journey.
   </p>
@@ -773,15 +687,12 @@ footer {
     <span class="skill">GitHub</span>
     <span class="skill">Creative Design</span>
   </div>
-
 </section>
 
 <!-- PROJECTS -->
 
 <section class="projects" id="projects">
-
   <h2 class="section-title reveal">My Mission Projects 🚀</h2>
-
   <p class="section-subtitle reveal">
     Every project is a new mission and every experiment teaches me something.
   </p>
@@ -798,7 +709,7 @@ footer {
       <a class="project-link"
          href="https://quote-generator-history-akli.onrender.com"
          target="_blank" rel="noopener noreferrer">
-         Explore Project ↗
+        Explore Project ↗
       </a>
       <br>
       <span class="project-status">Deployed project</span>
@@ -834,66 +745,47 @@ footer {
       <a class="project-link"
          href="https://github.com/ash19200678-bit/amreen-cyber-portfolio"
          target="_blank" rel="noopener noreferrer">
-         View Source Code ↗
+        View Source Code ↗
       </a>
       <br>
       <span class="project-status">Live website</span>
     </article>
 
   </div>
-
 </section>
 
 <!-- JOURNEY -->
 
 <section class="journey" id="journey">
-
   <h2 class="section-title reveal">My Adventure Timeline 📖</h2>
-
-  <p class="section-subtitle reveal">
-    Learning one step at a time.
-  </p>
+  <p class="section-subtitle reveal">Learning one step at a time.</p>
 
   <div class="journey-box">
-
     <div class="journey-item reveal">
       <h3>🐣 The Beginning</h3>
-      <p>
-        Started exploring programming and understanding the basics
-        of creating digital projects.
-      </p>
+      <p>Started exploring programming and understanding the basics of creating digital projects.</p>
     </div>
 
     <div class="journey-item reveal">
       <h3>💻 Coding Adventures</h3>
-      <p>
-        Practised Python, Java, HTML, CSS, JavaScript and database concepts.
-      </p>
+      <p>Practised Python, Java, HTML, CSS, JavaScript and database concepts.</p>
     </div>
 
     <div class="journey-item reveal">
       <h3>🔐 Exploring Technology</h3>
-      <p>
-        Started learning about cybersecurity, artificial intelligence
-        and data science.
-      </p>
+      <p>Started learning about cybersecurity, artificial intelligence and data science.</p>
     </div>
 
     <div class="journey-item reveal">
       <h3>🎮 Creating New Worlds</h3>
-      <p>
-        Exploring game development and building creative web projects.
-      </p>
+      <p>Exploring game development and building creative web projects.</p>
     </div>
-
   </div>
-
 </section>
 
 <!-- GOALS -->
 
 <section class="goals" id="goals">
-
   <h2 class="section-title reveal">My Next Big Mission 🌍</h2>
 
   <div class="goal-box reveal">
@@ -905,16 +797,13 @@ footer {
     and discover opportunities to study or work internationally.
 
     <br><br>
-
     <strong>Mission status: Learning never ends! ✨</strong>
   </div>
-
 </section>
 
 <!-- CONTACT -->
 
 <section class="contact" id="contact">
-
   <h2 class="section-title reveal">Let's Connect! 💌</h2>
 
   <div class="contact-box reveal">
@@ -924,20 +813,17 @@ footer {
     </p>
 
     <div class="contact-links">
-
       <a href="https://github.com/ash19200678-bit"
          target="_blank" rel="noopener noreferrer">
-         GitHub ↗
+        GitHub ↗
       </a>
 
       <a href="https://github.com/ash19200678-bit/amreen-cyber-portfolio"
          target="_blank" rel="noopener noreferrer">
-         Portfolio Repository ↗
+        Portfolio Repository ↗
       </a>
-
     </div>
   </div>
-
 </section>
 
 <footer>
@@ -949,17 +835,17 @@ footer {
 
 <div id="anya-mascot" role="button" tabindex="0"
      aria-label="Click for an Anya-inspired animation">
-  <div class="speech" id="anya-speech">
-    Waku Waku! ✨
-  </div>
-  <img src="./Anya.png"
-       alt="Anya-inspired corner mascot"
-       onerror="this.style.display='none'">
+  <div class="speech" id="anya-speech">Waku Waku! ✨</div>
+  <img src="./Anya.png" alt="Anya-inspired corner mascot">
 </div>
 
 <script>
+
+// ANIMATION MESSAGES
+
 const mascot = document.getElementById("anya-mascot");
 const speech = document.getElementById("anya-speech");
+const anyaImage = mascot.querySelector("img");
 
 const messages = [
   "Waku Waku! ✨",
@@ -971,30 +857,60 @@ const messages = [
   "Secret mission complete! 🎉"
 ];
 
-const actions = ["jump", "celebrate", "surprise"];
+const actions = [
+  [
+    { transform: "translateY(0) rotate(0) scale(1)" },
+    { transform: "translateY(-55px) rotate(-12deg) scale(1.1)" },
+    { transform: "translateY(0) rotate(12deg) scale(1)" },
+    { transform: "translateY(0) rotate(0) scale(1)" }
+  ],
+  [
+    { transform: "rotate(0) scale(1)" },
+    { transform: "rotate(-20deg) scale(1.2)" },
+    { transform: "rotate(20deg) scale(1.2)" },
+    { transform: "rotate(0) scale(1)" }
+  ],
+  [
+    { transform: "scale(1)" },
+    { transform: "scale(1.3) rotate(8deg)" },
+    { transform: "scale(1) rotate(0)" }
+  ]
+];
 
 let messageIndex = 0;
 let actionIndex = 0;
+let activeAnimation = null;
+
+// MAIN ANYA ACTION
 
 function anyaAction() {
-  mascot.classList.remove("jump", "celebrate", "surprise");
 
-  // Restart the CSS animation.
-  void mascot.offsetWidth;
+  if (activeAnimation) {
+    activeAnimation.cancel();
+  }
 
-  mascot.classList.add(actions[actionIndex]);
+  activeAnimation = anyaImage.animate(
+    actions[actionIndex],
+    {
+      duration: 850,
+      easing: "ease-in-out",
+      fill: "none"
+    }
+  );
 
   speech.textContent = messages[messageIndex];
 
   messageIndex = (messageIndex + 1) % messages.length;
   actionIndex = (actionIndex + 1) % actions.length;
 
-  setTimeout(() => {
-    mascot.classList.remove("jump", "celebrate", "surprise");
-  }, 1000);
-
   createSparkles();
+
+  activeAnimation.onfinish = () => {
+    activeAnimation = null;
+  };
 }
+
+// CONNECT CLICK AND KEYBOARD EVENTS
 
 mascot.addEventListener("click", anyaAction);
 
@@ -1005,7 +921,7 @@ mascot.addEventListener("keydown", (event) => {
   }
 });
 
-// Mobile navigation
+// MOBILE NAVIGATION
 
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
@@ -1020,7 +936,7 @@ document.querySelectorAll(".nav-links a").forEach(link => {
   });
 });
 
-// Reveal sections as they enter the screen.
+// SCROLL REVEAL
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -1037,12 +953,14 @@ document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
 });
 
-// Sparkle effects
+// SPARKLE EFFECTS
 
 function createSparkles() {
+
   const rect = mascot.getBoundingClientRect();
 
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 7; i++) {
+
     const sparkle = document.createElement("span");
 
     sparkle.className = "sparkle";
@@ -1060,7 +978,7 @@ function createSparkles() {
   }
 }
 
-// Welcome message
+// WELCOME MESSAGE
 
 window.addEventListener("load", () => {
   setTimeout(() => {
@@ -1068,25 +986,45 @@ window.addEventListener("load", () => {
   }, 900);
 });
 
-// Anya reacts when visitors reach the contact section.
+// AUTOMATIC ANIMATION EVERY 9 SECONDS
+
+setInterval(() => {
+  if (document.hidden) return;
+  anyaAction();
+}, 9000);
+
+// CONTACT SECTION CELEBRATION
 
 const contactObserver = new IntersectionObserver((entries) => {
+
   entries.forEach(entry => {
+
     if (entry.isIntersecting) {
-      mascot.classList.remove("jump", "surprise");
-      mascot.classList.add("celebrate");
       speech.textContent = "Mission complete! 🎉";
 
-      setTimeout(() => {
-        mascot.classList.remove("celebrate");
-      }, 1000);
+      if (activeAnimation) {
+        activeAnimation.cancel();
+      }
+
+      activeAnimation = anyaImage.animate(
+        actions[1],
+        {
+          duration: 900,
+          easing: "ease-in-out"
+        }
+      );
+
+      createSparkles();
     }
+
   });
+
 }, {
   threshold: 0.35
 });
 
 contactObserver.observe(document.getElementById("contact"));
+
 </script>
 
 </body>
