@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f6">
 <title>AMREEN | Creative Developer Portfolio</title>
 
 <style>
@@ -14,7 +15,6 @@
   --cream: #fffaf5;
   --purple: #8b6db1;
   --text: #453746;
-  --white: #ffffff;
 }
 
 * {
@@ -36,6 +36,84 @@ a {
   text-decoration: none;
 }
 
+/* Animated background */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 10% 15%, #ffe2ef55, transparent 30%),
+    radial-gradient(circle at 90% 70%, #e9e1ff66, transparent 35%);
+}
+
+.orb {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: .32;
+  animation: orbMove 13s ease-in-out infinite alternate;
+}
+
+.orb.one {
+  background: #f5a8ce;
+  top: 10%;
+  left: -100px;
+}
+
+.orb.two {
+  background: #b9a4ee;
+  right: -100px;
+  top: 50%;
+  animation-delay: -5s;
+}
+
+.orb.three {
+  background: #ffd4a8;
+  bottom: -100px;
+  left: 35%;
+  animation-delay: -8s;
+}
+
+@keyframes orbMove {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(80px, -55px) scale(1.3); }
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  bottom: -35px;
+  opacity: 0;
+  animation: particleRise linear infinite;
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(.7);
+    opacity: 0;
+  }
+  15% { opacity: .7; }
+  85% { opacity: .7; }
+  100% {
+    transform: translateY(-110vh) rotate(300deg) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Header */
+
 header {
   position: sticky;
   top: 0;
@@ -43,6 +121,11 @@ header {
   background: rgba(255,250,245,.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid #f5dce8;
+  transition: box-shadow .3s;
+}
+
+header.scrolled {
+  box-shadow: 0 5px 25px #bd548622;
 }
 
 nav {
@@ -59,18 +142,45 @@ nav {
   font-weight: 900;
   color: var(--dark-pink);
   letter-spacing: 2px;
+  transition: .3s;
+}
+
+.logo:hover {
+  letter-spacing: 4px;
 }
 
 .nav-links {
   display: flex;
-  gap: 20px;
+  gap: 18px;
   list-style: none;
   font-size: 13px;
   font-weight: bold;
 }
 
-.nav-links a:hover {
+.nav-links a {
+  position: relative;
+  transition: .3s;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background: var(--dark-pink);
+  transition: width .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--dark-pink);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
 }
 
 .menu-btn {
@@ -81,6 +191,30 @@ nav {
   cursor: pointer;
 }
 
+/* Moving ticker */
+
+.ticker {
+  overflow: hidden;
+  background: #f9dce9;
+  color: #a34c79;
+  padding: 13px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.ticker span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: ticker 24s linear infinite;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-100%); }
+}
+
+/* Hero */
+
 .hero {
   min-height: 88vh;
   display: flex;
@@ -89,13 +223,25 @@ nav {
   gap: 55px;
   padding: 75px 8%;
   background:
-    radial-gradient(circle at 15% 20%, #ffe2ef 0, transparent 35%),
-    radial-gradient(circle at 90% 80%, #e9e1ff 0, transparent 35%),
-    var(--cream);
+    radial-gradient(circle at 15% 20%, #ffe2ef88 0, transparent 35%),
+    radial-gradient(circle at 90% 80%, #e9e1ff88 0, transparent 35%),
+    transparent;
 }
 
 .hero-content {
   max-width: 590px;
+  animation: heroEnter 1s ease both;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .tag {
@@ -107,6 +253,11 @@ nav {
   font-size: 13px;
   font-weight: bold;
   margin-bottom: 22px;
+  animation: tagPulse 3s infinite;
+}
+
+@keyframes tagPulse {
+  50% { box-shadow: 0 0 20px #ec8eb555; }
 }
 
 .hero h1 {
@@ -117,6 +268,12 @@ nav {
 
 .hero h1 span {
   color: var(--dark-pink);
+  display: inline-block;
+  animation: nameGlow 3s ease-in-out infinite;
+}
+
+@keyframes nameGlow {
+  50% { text-shadow: 0 0 22px #ec8eb566; }
 }
 
 .hero h2 {
@@ -124,6 +281,15 @@ nav {
   color: var(--purple);
   min-height: 32px;
   margin-bottom: 20px;
+}
+
+#typing-text::after {
+  content: "|";
+  animation: blink .7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
 .hero p {
@@ -140,11 +306,12 @@ nav {
   color: white;
   font-weight: bold;
   transition: .3s;
+  box-shadow: 0 5px 15px #d98bad33;
 }
 
 .primary-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px #d98bad66;
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 12px 28px #d98bad77;
 }
 
 .secondary-btn {
@@ -155,13 +322,32 @@ nav {
   color: var(--dark-pink);
   font-weight: bold;
   margin-left: 8px;
+  transition: .3s;
+}
+
+.secondary-btn:hover {
+  background: var(--dark-pink);
+  color: white;
+  transform: translateY(-4px);
 }
 
 .hero-character {
   width: min(330px, 80vw);
-  animation: float 4s ease-in-out infinite;
+  animation: characterFloat 4s ease-in-out infinite;
   filter: drop-shadow(0 15px 20px #e4a3c477);
+  transition: filter .4s;
 }
+
+.hero-character:hover {
+  filter: drop-shadow(0 15px 25px #bd548899);
+}
+
+@keyframes characterFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-18px) rotate(2deg); }
+}
+
+/* Sections */
 
 section {
   padding: 85px 9%;
@@ -190,6 +376,34 @@ section {
   margin-top: 12px;
 }
 
+/* Scroll reveals */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  transform: translateX(-35px);
+}
+
+.reveal-right {
+  transform: translateX(35px);
+}
+
+.reveal-left.visible,
+.reveal-right.visible {
+  transform: translateX(0);
+}
+
+/* Cards */
+
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -199,12 +413,24 @@ section {
   margin: auto;
 }
 
-.about-card, .info-card, .project-card, .timeline-card {
+.about-card,
+.info-card,
+.project-card,
+.timeline-card {
   background: white;
   padding: 28px;
   border-radius: 22px;
   box-shadow: 0 8px 30px #c98aa51a;
   border: 1px solid #f6e5ed;
+}
+
+.about-card {
+  transition: .4s;
+}
+
+.about-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px #c98aa533;
 }
 
 .about-card p {
@@ -217,6 +443,11 @@ section {
   border-radius: 22px;
   padding: 35px;
   text-align: center;
+  animation: highlightGlow 4s ease-in-out infinite;
+}
+
+@keyframes highlightGlow {
+  50% { box-shadow: 0 0 30px #ec8eb533; }
 }
 
 .about-highlight h3 {
@@ -236,18 +467,28 @@ section {
   margin: auto;
 }
 
-.info-card {
-  transition: .3s;
+.info-card,
+.project-card {
+  transition: transform .35s ease, box-shadow .35s ease;
+  transform-style: preserve-3d;
 }
 
-.info-card:hover, .project-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 35px #c98aa533;
+.info-card:hover,
+.project-card:hover {
+  transform: translateY(-10px) scale(1.025);
+  box-shadow: 0 18px 40px #c98aa544;
 }
 
 .card-icon {
   font-size: 34px;
   margin-bottom: 15px;
+  display: inline-block;
+  transition: transform .4s;
+}
+
+.info-card:hover .card-icon,
+.project-card:hover .card-icon {
+  transform: scale(1.25) rotate(10deg);
 }
 
 .info-card h3 {
@@ -260,6 +501,8 @@ section {
   color: #827583;
   font-size: 14px;
 }
+
+/* Skills */
 
 #skills {
   background: #fff2f7;
@@ -281,18 +524,44 @@ section {
   border-radius: 30px;
   color: #a34c79;
   font-weight: bold;
-  transition: .3s;
+  transition: .35s;
+  animation: skillAppear .6s both;
+}
+
+@keyframes skillAppear {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .skill:hover {
   background: var(--dark-pink);
   color: white;
-  transform: scale(1.06);
+  transform: scale(1.1) rotate(-2deg);
+  box-shadow: 0 7px 20px #bd548844;
 }
+
+/* Projects */
 
 .project-card {
   overflow: hidden;
-  transition: .3s;
+  position: relative;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #ffffff88, transparent);
+  transform: skewX(-20deg);
+  transition: left .7s;
+  pointer-events: none;
+}
+
+.project-card:hover::before {
+  left: 150%;
 }
 
 .project-card h3 {
@@ -323,7 +592,15 @@ section {
   color: var(--dark-pink);
   font-weight: bold;
   font-size: 13px;
+  transition: .3s;
 }
+
+.project-link:hover {
+  transform: translateX(5px);
+  text-decoration: underline;
+}
+
+/* Journey */
 
 .timeline {
   max-width: 750px;
@@ -334,6 +611,12 @@ section {
 
 .timeline-card {
   border-left: 5px solid var(--pink);
+  transition: .3s;
+}
+
+.timeline-card:hover {
+  transform: translateX(9px);
+  box-shadow: 0 12px 30px #c98aa533;
 }
 
 .timeline-card h3 {
@@ -345,6 +628,8 @@ section {
   color: #827583;
   line-height: 1.7;
 }
+
+/* Goals and contact */
 
 #goals {
   background: linear-gradient(130deg, #fff0f6, #f0ebff);
@@ -359,6 +644,12 @@ section {
   border-radius: 25px;
   line-height: 1.9;
   box-shadow: 0 10px 30px #c98aa522;
+  transition: .4s;
+}
+
+.goal-box:hover {
+  transform: scale(1.015);
+  box-shadow: 0 15px 40px #c98aa544;
 }
 
 #contact {
@@ -377,6 +668,7 @@ footer {
   background: #fff0f6;
   color: #95617d;
   font-size: 13px;
+  line-height: 1.8;
 }
 
 /* Anya mascot */
@@ -389,7 +681,7 @@ footer {
   width: 125px;
   cursor: pointer;
   text-align: center;
-  animation: float 3.5s ease-in-out infinite;
+  animation: mascotFloat 3.5s ease-in-out infinite;
   outline: none;
 }
 
@@ -399,6 +691,11 @@ footer {
   object-fit: contain;
   filter: drop-shadow(0 5px 8px #d98bad66);
   transition: .2s;
+}
+
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 .speech {
@@ -431,21 +728,16 @@ footer {
   transform: scale(1.1);
 }
 
-.jump {
+#anya-mascot.jump {
   animation: jump .65s ease;
 }
 
-.spin {
+#anya-mascot.spin {
   animation: spin .8s ease;
 }
 
-.celebrate {
+#anya-mascot.celebrate {
   animation: celebrate .8s ease;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-13px); }
 }
 
 @keyframes jump {
@@ -466,6 +758,8 @@ footer {
   75% { transform: scale(1.1) rotate(-8deg); }
 }
 
+/* Sparkles */
+
 .sparkle {
   position: fixed;
   pointer-events: none;
@@ -479,36 +773,52 @@ footer {
   100% { opacity: 0; transform: translateY(-85px) scale(1.5); }
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: .8s ease;
+/* Scroll progress bar */
+
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: linear-gradient(90deg, #ec8eb5, #8b6db1);
+  z-index: 500;
+  transition: width .1s linear;
 }
 
-.reveal.visible {
+/* Back to top */
+
+#back-top {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: var(--dark-pink);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: .3s;
+  z-index: 150;
+  box-shadow: 0 5px 15px #bd548844;
+}
+
+#back-top.show {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
 }
 
-.ticker {
-  overflow: hidden;
-  background: #f9dce9;
-  color: #a34c79;
-  padding: 13px;
-  white-space: nowrap;
-  font-size: 13px;
-  font-weight: bold;
+#back-top:hover {
+  transform: translateY(-5px);
 }
 
-.ticker span {
-  display: inline-block;
-  padding-left: 100%;
-  animation: ticker 22s linear infinite;
-}
-
-@keyframes ticker {
-  to { transform: translateX(-100%); }
-}
+/* Mobile */
 
 @media(max-width: 850px) {
   .nav-links {
@@ -569,7 +879,14 @@ footer {
   .secondary-btn {
     margin: 12px 0 0;
   }
+
+  #back-top {
+    left: 10px;
+    bottom: 10px;
+  }
 }
+
+/* Accessibility */
 
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -577,13 +894,27 @@ footer {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<div class="ambient" aria-hidden="true">
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+</div>
+
+<div id="particles" aria-hidden="true"></div>
+<div id="scroll-progress"></div>
+
+<header id="site-header">
 <nav>
   <a href="#home" class="logo">AMREEN.</a>
 
@@ -637,8 +968,8 @@ footer {
     <p>A curious mind with a creative imagination.</p>
   </div>
 
-  <div class="about-grid reveal">
-    <div class="about-card">
+  <div class="about-grid">
+    <div class="about-card reveal reveal-left">
       <h3>Hello, welcome to my world!</h3>
       <br>
       <p>
@@ -654,7 +985,7 @@ footer {
       </p>
     </div>
 
-    <div class="about-highlight">
+    <div class="about-highlight reveal reveal-right">
       <h3>My Secret Mission 🕵️</h3>
       <p>
         Explore the world of technology, improve my skills,
@@ -707,19 +1038,19 @@ footer {
     <p>Growing one step at a time.</p>
   </div>
 
-  <div class="skill-list reveal">
-    <span class="skill">Python</span>
-    <span class="skill">Java</span>
-    <span class="skill">C Programming</span>
-    <span class="skill">HTML</span>
-    <span class="skill">CSS</span>
-    <span class="skill">JavaScript</span>
-    <span class="skill">SQL</span>
-    <span class="skill">GitHub</span>
-    <span class="skill">AI Tools</span>
-    <span class="skill">Cybersecurity Basics</span>
-    <span class="skill">Godot</span>
-    <span class="skill">Problem Solving</span>
+  <div class="skill-list">
+    <span class="skill reveal">Python</span>
+    <span class="skill reveal">Java</span>
+    <span class="skill reveal">C Programming</span>
+    <span class="skill reveal">HTML</span>
+    <span class="skill reveal">CSS</span>
+    <span class="skill reveal">JavaScript</span>
+    <span class="skill reveal">SQL</span>
+    <span class="skill reveal">GitHub</span>
+    <span class="skill reveal">AI Tools</span>
+    <span class="skill reveal">Cybersecurity Basics</span>
+    <span class="skill reveal">Godot</span>
+    <span class="skill reveal">Problem Solving</span>
   </div>
 </section>
 
@@ -898,6 +1229,10 @@ footer {
   <p>© 2026 Amreen. All rights reserved.</p>
 </footer>
 
+<!-- Back to top button -->
+
+<button id="back-top" aria-label="Back to top">↑</button>
+
 <!-- Interactive Anya Mascot -->
 
 <div id="anya-mascot"
@@ -911,7 +1246,7 @@ footer {
 
   <img id="anya-face"
        src="./anya-happy.png"
-       alt="Anya-inspired animated mascot">
+       alt="Animated character mascot">
 </div>
 
 <script>
@@ -923,11 +1258,14 @@ const navLinks = document.getElementById("nav-links");
 
 menuButton.addEventListener("click", () => {
   navLinks.classList.toggle("open");
+  menuButton.textContent =
+    navLinks.classList.contains("open") ? "✕" : "☰";
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
+    menuButton.textContent = "☰";
   });
 });
 
@@ -951,19 +1289,14 @@ const typingElement = document.getElementById("typing-text");
 function typeWords() {
   const currentWord = typingWords[wordIndex];
 
-  if (deleting) {
-    letterIndex--;
-  } else {
-    letterIndex++;
-  }
-
+  letterIndex += deleting ? -1 : 1;
   typingElement.textContent = currentWord.substring(0, letterIndex);
 
   let speed = deleting ? 55 : 100;
 
   if (!deleting && letterIndex === currentWord.length) {
     deleting = true;
-    speed = 1200;
+    speed = 1300;
   } else if (deleting && letterIndex === 0) {
     deleting = false;
     wordIndex = (wordIndex + 1) % typingWords.length;
@@ -975,12 +1308,13 @@ function typeWords() {
 
 typeWords();
 
-// Reveal elements while scrolling
+// Reveal sections and cards on scroll
 
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
     }
   });
 }, { threshold: 0.12 });
@@ -989,7 +1323,31 @@ document.querySelectorAll(".reveal").forEach(element => {
   revealObserver.observe(element);
 });
 
-// Anya's expressions and section reactions
+// Floating background particles
+
+const particleContainer = document.getElementById("particles");
+const particleSymbols = ["✦", "✧", "⋆", "🌸", "✨"];
+
+function createBackgroundParticles() {
+  for (let i = 0; i < 20; i++) {
+    const particle = document.createElement("span");
+
+    particle.className = "particle";
+    particle.textContent =
+      particleSymbols[Math.floor(Math.random() * particleSymbols.length)];
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.fontSize = (10 + Math.random() * 15) + "px";
+    particle.style.animationDuration = (12 + Math.random() * 15) + "s";
+    particle.style.animationDelay = (-Math.random() * 25) + "s";
+
+    particleContainer.appendChild(particle);
+  }
+}
+
+createBackgroundParticles();
+
+// Anya expressions and section reactions
 
 const expressions = {
   home: {
@@ -1051,13 +1409,11 @@ const mascot = document.getElementById("anya-mascot");
 const anyaFace = document.getElementById("anya-face");
 const anyaSpeech = document.getElementById("anya-speech");
 
-let currentSection = "";
-let lastActionTime = 0;
+let currentSection = "home";
 
 function animateAnya(action) {
   mascot.classList.remove("jump", "spin", "celebrate");
 
-  // Restart the animation
   void mascot.offsetWidth;
 
   mascot.classList.add(action);
@@ -1070,9 +1426,7 @@ function animateAnya(action) {
 function changeExpression(sectionName) {
   const reaction = expressions[sectionName];
 
-  if (!reaction || currentSection === sectionName) {
-    return;
-  }
+  if (!reaction || currentSection === sectionName) return;
 
   currentSection = sectionName;
 
@@ -1082,22 +1436,22 @@ function changeExpression(sectionName) {
   animateAnya(reaction.action);
 }
 
-// Detect the section the visitor is reading
+// Detect the section being viewed
 
 function detectCurrentSection() {
   const sections = document.querySelectorAll("main section");
-
   let closestSection = null;
   let smallestDistance = Infinity;
 
   sections.forEach(section => {
     const rect = section.getBoundingClientRect();
-
     const distance = Math.abs(rect.top - window.innerHeight * 0.42);
 
-    if (rect.top <= window.innerHeight * 0.65 &&
-        rect.bottom >= window.innerHeight * 0.35 &&
-        distance < smallestDistance) {
+    if (
+      rect.top <= window.innerHeight * 0.65 &&
+      rect.bottom >= window.innerHeight * 0.35 &&
+      distance < smallestDistance
+    ) {
       smallestDistance = distance;
       closestSection = section;
     }
@@ -1108,20 +1462,67 @@ function detectCurrentSection() {
   }
 }
 
+// Highlight active navigation link
+
+const navItems = document.querySelectorAll(".nav-links a");
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navItems.forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === "#" + entry.target.id
+        );
+      });
+    }
+  });
+}, { rootMargin: "-35% 0px -55% 0px" });
+
+document.querySelectorAll("main section").forEach(section => {
+  sectionObserver.observe(section);
+});
+
+// Scroll controls
+
+const progressBar = document.getElementById("scroll-progress");
+const backTop = document.getElementById("back-top");
+const header = document.getElementById("site-header");
+
 let scrollScheduled = false;
+
+function updateScrollEffects() {
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = scrollable > 0
+    ? (window.scrollY / scrollable) * 100
+    : 0;
+
+  progressBar.style.width = progress + "%";
+
+  backTop.classList.toggle("show", window.scrollY > 450);
+  header.classList.toggle("scrolled", window.scrollY > 20);
+
+  detectCurrentSection();
+}
 
 window.addEventListener("scroll", () => {
   if (!scrollScheduled) {
     scrollScheduled = true;
 
     requestAnimationFrame(() => {
-      detectCurrentSection();
+      updateScrollEffects();
       scrollScheduled = false;
     });
   }
-});
+}, { passive: true });
 
-window.addEventListener("load", detectCurrentSection);
+window.addEventListener("load", updateScrollEffects);
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 // Surprise messages when visitors click Anya
 
@@ -1137,30 +1538,20 @@ const surpriseMessages = [
   "Keep exploring, explorer! 🌍"
 ];
 
-const surpriseActions = [
-  "jump",
-  "spin",
-  "celebrate"
-];
+const surpriseActions = ["jump", "spin", "celebrate"];
 
 function showAnyaSurprise() {
   const randomMessage =
-    surpriseMessages[
-      Math.floor(Math.random() * surpriseMessages.length)
-    ];
+    surpriseMessages[Math.floor(Math.random() * surpriseMessages.length)];
 
   const randomAction =
-    surpriseActions[
-      Math.floor(Math.random() * surpriseActions.length)
-    ];
+    surpriseActions[Math.floor(Math.random() * surpriseActions.length)];
 
   anyaSpeech.textContent = randomMessage;
 
   animateAnya(randomAction);
-
   createSparkles();
 
-  // Restore the current section's reaction after the surprise
   clearTimeout(window.anyaMessageTimer);
 
   window.anyaMessageTimer = setTimeout(() => {
@@ -1172,7 +1563,7 @@ function showAnyaSurprise() {
   }, 3500);
 }
 
-// Click or keyboard interaction
+// Click and keyboard interaction
 
 mascot.addEventListener("click", showAnyaSurprise);
 
@@ -1183,36 +1574,33 @@ mascot.addEventListener("keydown", event => {
   }
 });
 
-// Sparkle surprise effect
+// Sparkle effect
 
 function createSparkles() {
   const symbols = ["✨", "💗", "⭐", "🌸"];
 
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 9; i++) {
     const sparkle = document.createElement("span");
 
     sparkle.className = "sparkle";
     sparkle.textContent =
       symbols[Math.floor(Math.random() * symbols.length)];
 
-    sparkle.style.right =
-      (25 + Math.random() * 100) + "px";
-
-    sparkle.style.bottom =
-      (90 + Math.random() * 90) + "px";
+    sparkle.style.right = (25 + Math.random() * 100) + "px";
+    sparkle.style.bottom = (90 + Math.random() * 90) + "px";
 
     document.body.appendChild(sparkle);
 
-    setTimeout(() => {
-      sparkle.remove();
-    }, 1100);
+    setTimeout(() => sparkle.remove(), 1100);
   }
 }
 
-// Fallback if an expression image is missing
+// Restore mascot image if an expression image is missing
 
 anyaFace.addEventListener("error", () => {
-  anyaFace.src = "./Anya.png";
+  if (!anyaFace.src.endsWith("/Anya.png")) {
+    anyaFace.src = "./Anya.png";
+  }
 });
 
 </script>
