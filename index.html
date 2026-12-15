@@ -4,972 +4,1089 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4f7">
 
-<title>AMREEN | Creative Portfolio</title>
+<title>AMREEN | Secret Agent of Creativity</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --pink: #ed83a7;
+  --pink-dark: #d85c88;
+  --pink-light: #fff0f5;
+  --cream: #fffaf3;
+  --navy: #20243c;
+  --purple: #a89ad5;
+  --white: #ffffff;
+  --text: #56556b;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-    font-family: "Times New Roman", serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-    background: #fff8f5;
-    color: #512b36;
-    overflow-x: hidden;
+  font-family: 'Nunito', sans-serif;
+  color: var(--navy);
+  background: var(--cream);
+  overflow-x: hidden;
 }
 
-:root {
-    --pink: #f7c7d4;
-    --dark-pink: #e88da8;
-    --red: #9d2547;
-    --cream: #fff8f5;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-/* NAVIGATION */
-
-header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-    padding: 17px 7%;
-    background: rgba(255,248,245,0.95);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 12px #e8b9c755;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: var(--red);
+button {
+  font: inherit;
 }
 
 nav {
-    display: flex;
-    gap: 22px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 8%;
+  background: rgba(255,250,243,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #f4dce5;
 }
 
-nav a {
-    text-decoration: none;
-    color: #663344;
-    font-size: 17px;
-    transition: .3s;
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--pink-dark);
 }
 
-nav a:hover {
-    color: #e45d87;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
 }
 
-/* GENERAL SECTIONS */
+.nav-links a {
+  font-size: 14px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--pink-dark);
+}
+
+.menu-btn {
+  display: none;
+  background: var(--pink-light);
+  border: none;
+  border-radius: 10px;
+  padding: 9px 13px;
+  cursor: pointer;
+}
 
 section {
-    min-height: 85vh;
-    padding: 110px 9% 75px;
-    scroll-margin-top: 65px;
+  padding: 95px 9%;
+  scroll-margin-top: 75px;
 }
 
-.section-title {
-    text-align: center;
-    font-size: 38px;
-    color: var(--red);
-    margin-bottom: 35px;
+.hero {
+  min-height: 88vh;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 45px;
+  background:
+    radial-gradient(circle at 85% 20%, #f9dbe7 0, transparent 30%),
+    linear-gradient(135deg, #fffaf3, #fff0f5);
 }
 
-.highlight {
-    color: #dc6489;
+.mission-tag {
+  display: inline-block;
+  background: white;
+  color: var(--pink-dark);
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 20px #e7a8bd35;
+  margin-bottom: 22px;
 }
 
-/* HOME */
-
-#home {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    gap: 30px;
-    flex-wrap: wrap;
-    background: linear-gradient(135deg, #fff8f5, #fce0e9);
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.12;
+  margin-bottom: 20px;
 }
 
-.hero-text {
-    max-width: 520px;
+.hero h1 span {
+  color: var(--pink-dark);
 }
 
-.hero-text h1 {
-    font-size: clamp(40px, 6vw, 65px);
-    color: var(--red);
-    margin-bottom: 15px;
+.hero p {
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.9;
+  max-width: 570px;
 }
 
-.hero-text h2 {
-    font-size: 27px;
-    color: #d45b82;
-    margin-bottom: 20px;
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
 }
 
-.hero-text p {
-    font-size: 19px;
-    line-height: 1.7;
+.btn {
+  display: inline-block;
+  border: 2px solid var(--pink-dark);
+  background: var(--pink-dark);
+  color: white;
+  padding: 13px 23px;
+  border-radius: 30px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .3s;
 }
 
-.main-button {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 13px 28px;
-    border-radius: 30px;
-    background: var(--red);
-    color: white;
-    text-decoration: none;
-    transition: .3s;
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 20px #d85c8840;
 }
 
-.main-button:hover {
-    background: #e45d87;
-    transform: translateY(-4px);
+.btn-outline {
+  background: transparent;
+  color: var(--pink-dark);
 }
 
-.hero-character {
-    width: min(340px, 80vw);
-    animation: heroFloat 3s ease-in-out infinite;
-    filter: drop-shadow(0 12px 12px #a94d6740);
+.hero-image {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.hero-image::before {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  background: #f8d9e5;
+  border-radius: 50%;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.hero-image img {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 360px);
+  max-height: 440px;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 15px #b65d8530);
+  animation: heroFloat 4s ease-in-out infinite;
+}
+
+.hero-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: 8px;
+  right: 0;
+  background: white;
+  padding: 12px 18px;
+  border-radius: 18px;
+  font-weight: 900;
+  color: var(--pink-dark);
+  box-shadow: 0 5px 20px #a76a8030;
+  transform: rotate(-4deg);
 }
 
 @keyframes heroFloat {
-    0%,100% { transform: translateY(0) rotate(-2deg); }
-    50% { transform: translateY(-18px) rotate(2deg); }
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-16px) rotate(2deg); }
 }
 
-/* ABOUT */
-
-#about {
-    background: #fff;
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
 }
 
-.about-box {
-    max-width: 850px;
-    margin: auto;
-    padding: 35px;
-    border-radius: 25px;
-    background: #fff1f5;
-    box-shadow: 0 8px 25px #dca2b633;
-    text-align: center;
-    font-size: 20px;
-    line-height: 1.8;
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 43px);
+  text-align: center;
+  margin-bottom: 13px;
 }
 
-/* SKILLS */
-
-#skills {
-    background: #fff6f8;
+.section-subtitle {
+  text-align: center;
+  color: var(--text);
+  margin: 0 auto 45px;
+  max-width: 620px;
+  line-height: 1.8;
 }
 
-.skill-container,
-.project-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 22px;
-    max-width: 1050px;
-    margin: auto;
+.about {
+  background: white;
 }
 
-.skill-card,
+.about-content {
+  max-width: 850px;
+  margin: auto;
+  background: var(--pink-light);
+  padding: 35px;
+  border-radius: 25px;
+  border: 1px solid #f7d8e4;
+  line-height: 2;
+  color: var(--text);
+  text-align: center;
+}
+
+.about-content strong {
+  color: var(--pink-dark);
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.mission-card {
+  background: white;
+  border: 1px solid #f5dce5;
+  border-radius: 22px;
+  padding: 28px 22px;
+  text-align: center;
+  transition: .3s;
+  box-shadow: 0 8px 25px #8e5b7010;
+}
+
+.mission-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--pink);
+}
+
+.mission-card .emoji {
+  font-size: 35px;
+  margin-bottom: 13px;
+}
+
+.mission-card h3 {
+  margin-bottom: 10px;
+}
+
+.mission-card p {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.skills {
+  background: #fff0f5;
+}
+
+.skill-list {
+  max-width: 850px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.skill {
+  background: white;
+  padding: 13px 21px;
+  border-radius: 30px;
+  font-weight: 800;
+  color: #8d5570;
+  border: 1px solid #f3d2df;
+  transition: .3s;
+}
+
+.skill:hover {
+  background: var(--pink-dark);
+  color: white;
+  transform: scale(1.05);
+}
+
+.projects {
+  background: var(--cream);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
 .project-card {
-    padding: 28px 20px;
-    border-radius: 20px;
-    background: white;
-    text-align: center;
-    box-shadow: 0 5px 18px #c77b9230;
-    transition: .3s;
+  background: white;
+  border-radius: 23px;
+  padding: 28px;
+  border: 1px solid #f1dce4;
+  box-shadow: 0 8px 25px #8e5b7010;
+  transition: .3s;
 }
 
-.skill-card:hover,
 .project-card:hover {
-    transform: translateY(-9px);
-    box-shadow: 0 10px 25px #c77b9255;
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px #8e5b7020;
 }
 
-.skill-card h3,
+.project-icon {
+  font-size: 35px;
+  margin-bottom: 14px;
+}
+
 .project-card h3 {
-    color: var(--red);
-    margin-bottom: 12px;
-    font-size: 22px;
+  font-size: 21px;
+  margin-bottom: 10px;
 }
 
-.skill-card p,
 .project-card p {
-    line-height: 1.6;
-    font-size: 17px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 18px;
 }
 
-/* PROJECTS */
-
-#projects {
-    background: #fff;
+.project-link {
+  color: var(--pink-dark);
+  font-weight: 900;
 }
 
-.project-card {
-    cursor: pointer;
+.project-status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #fff0f5;
+  color: #a45b79;
+  font-size: 11px;
+  font-weight: 900;
 }
 
-.project-card button {
-    margin-top: 15px;
-    padding: 9px 20px;
-    border: none;
-    border-radius: 20px;
-    background: #f3b5c8;
-    color: #612b3d;
-    cursor: pointer;
-    font-size: 15px;
+.journey {
+  background: white;
 }
 
-.project-card button:hover {
-    background: #e98ba8;
+.journey-box {
+  max-width: 750px;
+  margin: auto;
+  border-left: 3px solid var(--pink);
+  padding-left: 28px;
 }
 
-/* LEARNING JOURNEY */
-
-#journey {
-    background: #fff0f5;
+.journey-item {
+  position: relative;
+  margin-bottom: 30px;
 }
 
-.timeline {
-    max-width: 750px;
-    margin: auto;
+.journey-item::before {
+  content: "✦";
+  position: absolute;
+  left: -39px;
+  top: 0;
+  color: var(--pink-dark);
+  font-size: 22px;
 }
 
-.timeline-item {
-    background: white;
-    padding: 22px;
-    margin: 18px 0;
-    border-left: 6px solid #e88da8;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px #c77b9225;
+.journey-item h3 {
+  margin-bottom: 7px;
 }
 
-.timeline-item h3 {
-    color: var(--red);
-    margin-bottom: 8px;
+.journey-item p {
+  color: var(--text);
+  line-height: 1.8;
 }
 
-/* GOALS */
-
-#goals {
-    background: white;
+.goals {
+  background: linear-gradient(135deg, #fff0f5, #f2efff);
+  text-align: center;
 }
 
 .goal-box {
-    max-width: 800px;
-    margin: auto;
-    background: #fff0f5;
-    padding: 35px;
-    border-radius: 25px;
-    text-align: center;
-    line-height: 1.9;
-    font-size: 19px;
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  line-height: 2;
+  color: var(--text);
+  box-shadow: 0 10px 30px #9c6c8220;
 }
 
-/* CONTACT */
-
-#contact {
-    min-height: 65vh;
-    text-align: center;
-    background: linear-gradient(135deg, #fce0e9, #fff8f5);
+.contact {
+  background: white;
+  text-align: center;
 }
 
-#contact p {
-    font-size: 20px;
-    line-height: 1.8;
+.contact-box {
+  max-width: 700px;
+  margin: auto;
 }
 
-/* MOVING ANYA */
-
-#anya-runner {
-    position: fixed;
-    bottom: 8px;
-    left: 0;
-    width: 115px;
-    z-index: 90;
-    cursor: pointer;
-    transform: translateX(-150px);
-    animation: runnerBounce .55s ease-in-out infinite alternate;
-    filter: drop-shadow(0 5px 5px #9b405555);
-    user-select: none;
-    -webkit-user-drag: none;
+.contact-box p {
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: 25px;
 }
 
-@keyframes runnerBounce {
-    from { margin-bottom: 0; }
-    to { margin-bottom: 12px; }
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
 }
 
-/* ADVENTURE ACTIONS */
-
-#anya-runner.jumping {
-    animation: jumpAction .65s ease-in-out;
+.contact-links a {
+  padding: 12px 19px;
+  border: 1px solid #f0cbd9;
+  color: var(--pink-dark);
+  border-radius: 30px;
+  font-weight: 900;
+  transition: .3s;
 }
 
-@keyframes jumpAction {
-    0%,100% { transform: translateY(0) rotate(0); }
-    40% { transform: translateY(-115px) rotate(-10deg); }
-    70% { transform: translateY(-80px) rotate(10deg); }
+.contact-links a:hover {
+  background: var(--pink-dark);
+  color: white;
 }
 
-#anya-runner.surprised {
-    animation: surpriseAction .7s ease-in-out;
+footer {
+  padding: 25px;
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  font-size: 13px;
 }
 
-@keyframes surpriseAction {
-    0%,100% { transform: scale(1); }
-    30% { transform: scale(1.25) rotate(-12deg); }
-    60% { transform: scale(.9) rotate(12deg); }
+/* Anya corner mascot */
+
+#anya-mascot {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 200;
+  width: 115px;
+  cursor: pointer;
+  text-align: center;
 }
 
-#anya-runner.celebrating {
-    animation: celebrateAction .8s ease-in-out;
+#anya-mascot img {
+  width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 8px #9e557040);
+  animation: mascotBounce 2.7s ease-in-out infinite;
+  transition: filter .3s;
 }
 
-@keyframes celebrateAction {
-    0%,100% { transform: translateY(0) rotate(0); }
-    25% { transform: translateY(-65px) rotate(-18deg); }
-    50% { transform: translateY(-95px) rotate(18deg); }
-    75% { transform: translateY(-45px) rotate(-12deg); }
+#anya-mascot:hover img {
+  filter: drop-shadow(0 0 12px #ed83a7);
 }
 
-#anya-runner.running {
-    animation: runAction .25s ease-in-out infinite alternate;
+@keyframes mascotBounce {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
 }
 
-@keyframes runAction {
-    from { transform: translateY(0) rotate(-5deg); }
-    to { transform: translateY(-10px) rotate(5deg); }
+#anya-mascot.jump img {
+  animation: mascotJump .7s ease;
 }
 
-/* SPEECH BUBBLE */
-
-#anya-message {
-    position: fixed;
-    bottom: 125px;
-    left: 110px;
-    z-index: 110;
-    background: white;
-    color: #9d2547;
-    padding: 12px 17px;
-    border-radius: 18px;
-    box-shadow: 0 4px 15px #9d254733;
-    font-size: 16px;
-    max-width: 210px;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: .3s;
-    pointer-events: none;
+@keyframes mascotJump {
+  0%,100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-55px) rotate(-12deg); }
+  65% { transform: translateY(-25px) rotate(12deg); }
 }
 
-#anya-message.show {
-    opacity: 1;
-    transform: translateY(0);
+#anya-mascot.celebrate img {
+  animation: mascotCelebrate .9s ease;
 }
 
-/* SPARKLES */
+@keyframes mascotCelebrate {
+  0%,100% { transform: scale(1) rotate(0); }
+  25% { transform: scale(1.2) rotate(-15deg); }
+  50% { transform: scale(1.2) rotate(15deg); }
+  75% { transform: scale(1.1) rotate(-10deg); }
+}
+
+#anya-mascot.surprise img {
+  animation: mascotSurprise .6s ease;
+}
+
+@keyframes mascotSurprise {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.25) rotate(8deg); }
+}
+
+.speech {
+  background: white;
+  color: var(--pink-dark);
+  border: 1px solid #f2c8d8;
+  padding: 9px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 5px 18px #9e557025;
+  margin-bottom: 5px;
+  animation: speechIn .3s ease;
+}
+
+@keyframes speechIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 .sparkle {
-    position: fixed;
-    z-index: 80;
-    pointer-events: none;
-    font-size: 22px;
-    animation: sparkleMove 1s ease-out forwards;
+  position: fixed;
+  pointer-events: none;
+  z-index: 150;
+  color: var(--pink);
+  font-size: 23px;
+  animation: sparkleOut 1s forwards;
 }
 
-@keyframes sparkleMove {
-    0% { opacity: 1; transform: scale(.4) translateY(0); }
-    100% { opacity: 0; transform: scale(1.5) translateY(-55px); }
+@keyframes sparkleOut {
+  from { opacity: 1; transform: translateY(0) scale(.5); }
+  to { opacity: 0; transform: translateY(-65px) scale(1.5); }
 }
-
-/* REVEAL */
 
 .reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: .8s;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
 }
 
 .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* MOBILE */
+@media(max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 65px;
+  }
 
-@media(max-width: 700px) {
-    header {
-        padding: 13px 4%;
-        flex-direction: column;
-        gap: 10px;
-    }
+  .hero p {
+    margin: auto;
+  }
 
-    nav {
-        gap: 12px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
+  .hero-buttons {
+    justify-content: center;
+  }
 
-    nav a {
-        font-size: 14px;
-    }
+  .hero-image {
+    min-height: 330px;
+  }
 
-    section {
-        padding: 135px 6% 65px;
-    }
+  .hero-image img {
+    max-height: 340px;
+  }
 
-    #home {
-        text-align: center;
-        padding-top: 160px;
-    }
+  .hero-image::before {
+    width: 260px;
+    height: 260px;
+  }
 
-    .hero-character {
-        width: 240px;
-    }
-
-    .section-title {
-        font-size: 32px;
-    }
-
-    #anya-runner {
-        width: 85px;
-    }
-
-    #anya-message {
-        left: 85px;
-        bottom: 95px;
-        font-size: 14px;
-    }
+  .mission-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-/* ACCESSIBILITY */
+@media(max-width: 650px) {
+  nav {
+    padding: 14px 5%;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 22px;
+    background: var(--cream);
+    flex-direction: column;
+    border-bottom: 1px solid #f4dce5;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  section {
+    padding: 70px 6%;
+  }
+
+  .mission-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-content,
+  .goal-box {
+    padding: 25px 20px;
+  }
+
+  #anya-mascot {
+    width: 82px;
+    right: 9px;
+    bottom: 9px;
+  }
+}
 
 @media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-    }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">AMREEN.</div>
+<nav>
+  <a class="logo" href="#home">AMREEN ✦</a>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#journey">Journey</a>
-        <a href="#goals">Goals</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+    ☰
+  </button>
 
-<!-- HOME -->
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-<section id="home">
-    <div class="hero-text reveal">
-        <h2>Hello, welcome to my world!</h2>
-        <h1>I'm <span class="highlight">Amreen</span></h1>
+<!-- HOME / MAIN ANYA CHARACTER -->
 
-        <h2>Creative Learner | Aspiring Developer</h2>
+<section class="hero" id="home">
 
-        <p>
-            I enjoy exploring technology, building creative digital
-            projects and learning new skills. Every new idea is
-            another adventure in my journey!
-        </p>
+  <div class="hero-content reveal">
 
-        <a href="#projects" class="main-button">
-            Explore My Projects
-        </a>
+    <div class="mission-tag">✦ SECRET MISSION: BUILD MY FUTURE ✦</div>
+
+    <h1>
+      Hey, I'm <span>Amreen!</span> ✨
+    </h1>
+
+    <p>
+      A curious learner, creative thinker and technology explorer.
+      I love discovering new ideas, experimenting with code and
+      turning imagination into digital experiences.
+      Every new project is another adventure!
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#projects" class="btn">Start My Mission 🚀</a>
+      <a href="#about" class="btn btn-outline">Discover My Story</a>
     </div>
 
+  </div>
+
+  <div class="hero-image reveal">
     <img src="./Anya.png"
-         class="hero-character"
-         alt="Anya character">
+         alt="Anya-inspired anime character"
+         onerror="this.style.display='none'">
+
+    <div class="hero-caption">
+      Waku Waku! ✨
+    </div>
+  </div>
+
 </section>
 
 <!-- ABOUT -->
 
-<section id="about">
-    <h2 class="section-title reveal">About Me</h2>
+<section class="about" id="about">
 
-    <div class="about-box reveal">
-        <p>
-            Hello! I'm Amreen, an aspiring developer who enjoys
-            discovering how technology works.
-        </p>
+  <h2 class="section-title reveal">My Secret Profile 🕵️</h2>
 
-        <p>
-            I am learning programming, web development,
-            artificial intelligence and cybersecurity.
-            I enjoy experimenting with ideas and turning
-            them into small digital projects.
-        </p>
+  <p class="section-subtitle reveal">
+    Every explorer has a story. Here's a little about mine!
+  </p>
 
-        <p>
-            My goal is to keep learning, improve my skills
-            and create useful and creative solutions.
-        </p>
-    </div>
+  <div class="about-content reveal">
+    Hello! I'm <strong>Amreen</strong>.
+
+    I'm interested in technology, programming, artificial intelligence,
+    cybersecurity and creative digital projects.
+
+    I enjoy learning step by step, trying new tools and building projects
+    that help me improve my skills.
+
+    I'm still growing as a developer, and every challenge gives me
+    another opportunity to learn something new.
+
+    <br><br>
+
+    <strong>My motto:</strong>
+    A little creativity, a lot of curiosity and endless possibilities! 💗
+  </div>
+
 </section>
 
 <!-- SKILLS -->
 
-<section id="skills">
-    <h2 class="section-title reveal">My Skills & Interests</h2>
+<section class="skills" id="skills">
 
-    <div class="skill-container">
+  <h2 class="section-title reveal">My Special Abilities 🌟</h2>
 
-        <div class="skill-card reveal">
-            <h3>Python</h3>
-            <p>Learning programming fundamentals and building simple applications.</p>
-        </div>
+  <p class="section-subtitle reveal">
+    Skills I'm learning, practising and exploring on my technology journey.
+  </p>
 
-        <div class="skill-card reveal">
-            <h3>Java</h3>
-            <p>Exploring object-oriented programming and Java basics.</p>
-        </div>
+  <div class="skill-list reveal">
+    <span class="skill">Python</span>
+    <span class="skill">Java</span>
+    <span class="skill">HTML</span>
+    <span class="skill">CSS</span>
+    <span class="skill">JavaScript</span>
+    <span class="skill">SQL</span>
+    <span class="skill">Artificial Intelligence</span>
+    <span class="skill">Data Science</span>
+    <span class="skill">Cybersecurity</span>
+    <span class="skill">Godot</span>
+    <span class="skill">GitHub</span>
+    <span class="skill">Creative Design</span>
+  </div>
 
-        <div class="skill-card reveal">
-            <h3>HTML & CSS</h3>
-            <p>Creating and styling responsive websites.</p>
-        </div>
-
-        <div class="skill-card reveal">
-            <h3>JavaScript</h3>
-            <p>Learning interactive website development.</p>
-        </div>
-
-        <div class="skill-card reveal">
-            <h3>SQL & DBMS</h3>
-            <p>Exploring databases and data management.</p>
-        </div>
-
-        <div class="skill-card reveal">
-            <h3>Artificial Intelligence</h3>
-            <p>Discovering AI tools and beginner-level data science.</p>
-        </div>
-
-        <div class="skill-card reveal">
-            <h3>Cybersecurity</h3>
-            <p>Learning cybersecurity fundamentals and safe practices.</p>
-        </div>
-
-        <div class="skill-card reveal">
-            <h3>Creative Design</h3>
-            <p>Enjoying creative ideas and digital experiences.</p>
-        </div>
-
-    </div>
 </section>
 
 <!-- PROJECTS -->
 
-<section id="projects">
-    <h2 class="section-title reveal">My Projects</h2>
+<section class="projects" id="projects">
 
-    <div class="project-container">
+  <h2 class="section-title reveal">My Mission Projects 🚀</h2>
 
-        <div class="project-card reveal">
-            <h3>Quote Generator</h3>
-            <p>
-                A web application that displays inspiring quotes
-                and keeps a history of generated quotes.
-            </p>
-            <button onclick="projectAction('Quote Generator')">
-                Explore
-            </button>
-        </div>
+  <p class="section-subtitle reveal">
+    Every project is a new mission and every experiment teaches me something.
+  </p>
 
-        <div class="project-card reveal">
-            <h3>Team Availability Tracker</h3>
-            <p>
-                A project designed to help track team availability
-                and manage status information.
-            </p>
-            <button onclick="projectAction('Team Availability Tracker')">
-                Explore
-            </button>
-        </div>
+  <div class="project-grid">
 
-        <div class="project-card reveal">
-            <h3>Shadow Chase: Lost Kingdom</h3>
-            <p>
-                An original adventure game concept currently
-                in development.
-            </p>
-            <button onclick="projectAction('Shadow Chase: Lost Kingdom')">
-                Explore
-            </button>
-        </div>
+    <article class="project-card reveal">
+      <div class="project-icon">💬</div>
+      <h3>Quote Generator</h3>
+      <p>
+        A web application that displays inspirational quotes.
+        Built as a project to explore web development and application deployment.
+      </p>
+      <a class="project-link"
+         href="https://quote-generator-history-akli.onrender.com"
+         target="_blank" rel="noopener noreferrer">
+         Explore Project ↗
+      </a>
+      <br>
+      <span class="project-status">Deployed project</span>
+    </article>
 
-        <div class="project-card reveal">
-            <h3>Creative Portfolio</h3>
-            <p>
-                A personal portfolio website featuring
-                my learning journey and creative interests.
-            </p>
-            <button onclick="projectAction('Creative Portfolio')">
-                Explore
-            </button>
-        </div>
+    <article class="project-card reveal">
+      <div class="project-icon">📅</div>
+      <h3>Team Availability Tracker</h3>
+      <p>
+        A project for tracking team availability and experimenting
+        with interactive features and data persistence.
+      </p>
+      <span class="project-status">Development project</span>
+    </article>
 
-    </div>
+    <article class="project-card reveal">
+      <div class="project-icon">🌙</div>
+      <h3>Shadow Chase: Lost Kingdom</h3>
+      <p>
+        An original adventure game concept exploring character abilities,
+        different worlds and exciting gameplay using Godot.
+      </p>
+      <span class="project-status">In progress</span>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-icon">💻</div>
+      <h3>Creative Portfolio</h3>
+      <p>
+        This anime-inspired portfolio showcases my interests,
+        learning journey and creative experiments in web development.
+      </p>
+      <a class="project-link"
+         href="https://github.com/ash19200678-bit/amreen-cyber-portfolio"
+         target="_blank" rel="noopener noreferrer">
+         View Source Code ↗
+      </a>
+      <br>
+      <span class="project-status">Live website</span>
+    </article>
+
+  </div>
+
 </section>
 
-<!-- LEARNING JOURNEY -->
+<!-- JOURNEY -->
 
-<section id="journey">
-    <h2 class="section-title reveal">My Learning Journey</h2>
+<section class="journey" id="journey">
 
-    <div class="timeline">
+  <h2 class="section-title reveal">My Adventure Timeline 📖</h2>
 
-        <div class="timeline-item reveal">
-            <h3>01. Programming Fundamentals</h3>
-            <p>Learning the basics of Python, Java and logical thinking.</p>
-        </div>
+  <p class="section-subtitle reveal">
+    Learning one step at a time.
+  </p>
 
-        <div class="timeline-item reveal">
-            <h3>02. Web Development</h3>
-            <p>Exploring HTML, CSS, JavaScript and website creation.</p>
-        </div>
+  <div class="journey-box">
 
-        <div class="timeline-item reveal">
-            <h3>03. Database Management</h3>
-            <p>Learning SQL, database concepts and data handling.</p>
-        </div>
-
-        <div class="timeline-item reveal">
-            <h3>04. AI & Data Science</h3>
-            <p>Experimenting with AI tools, Python libraries and data analysis.</p>
-        </div>
-
-        <div class="timeline-item reveal">
-            <h3>05. Cybersecurity</h3>
-            <p>Discovering security concepts and responsible digital practices.</p>
-        </div>
-
-        <div class="timeline-item reveal">
-            <h3>06. Game Development</h3>
-            <p>Exploring Godot and developing an original game concept.</p>
-        </div>
-
+    <div class="journey-item reveal">
+      <h3>🐣 The Beginning</h3>
+      <p>
+        Started exploring programming and understanding the basics
+        of creating digital projects.
+      </p>
     </div>
+
+    <div class="journey-item reveal">
+      <h3>💻 Coding Adventures</h3>
+      <p>
+        Practised Python, Java, HTML, CSS, JavaScript and database concepts.
+      </p>
+    </div>
+
+    <div class="journey-item reveal">
+      <h3>🔐 Exploring Technology</h3>
+      <p>
+        Started learning about cybersecurity, artificial intelligence
+        and data science.
+      </p>
+    </div>
+
+    <div class="journey-item reveal">
+      <h3>🎮 Creating New Worlds</h3>
+      <p>
+        Exploring game development and building creative web projects.
+      </p>
+    </div>
+
+  </div>
+
 </section>
 
 <!-- GOALS -->
 
-<section id="goals">
-    <h2 class="section-title reveal">My Goals</h2>
+<section class="goals" id="goals">
 
-    <div class="goal-box reveal">
-        <p>
-            My journey is just beginning!
-        </p>
+  <h2 class="section-title reveal">My Next Big Mission 🌍</h2>
 
-        <p>
-            I want to strengthen my programming knowledge,
-            develop meaningful projects, explore new technologies
-            and gain practical experience.
-        </p>
+  <div class="goal-box reveal">
+    My goal is to become a skilled technology professional,
+    keep improving my programming knowledge and create useful
+    digital experiences.
 
-        <p>
-            I believe every challenge is an opportunity
-            to learn something new.
-        </p>
-    </div>
+    I want to explore new technologies, work on meaningful projects
+    and discover opportunities to study or work internationally.
+
+    <br><br>
+
+    <strong>Mission status: Learning never ends! ✨</strong>
+  </div>
+
 </section>
 
 <!-- CONTACT -->
 
-<section id="contact">
-    <h2 class="section-title reveal">Let's Connect!</h2>
+<section class="contact" id="contact">
 
-    <p class="reveal">
-        Thank you for visiting my creative world.
+  <h2 class="section-title reveal">Let's Connect! 💌</h2>
+
+  <div class="contact-box reveal">
+    <p>
+      Have an interesting project, learning opportunity or creative idea?
+      Let's connect and explore new possibilities!
     </p>
 
-    <p class="reveal">
-        Keep exploring. Keep learning. Keep creating!
-    </p>
+    <div class="contact-links">
 
-    <a href="#home" class="main-button">
-        Back to Home
-    </a>
+      <a href="https://github.com/ash19200678-bit"
+         target="_blank" rel="noopener noreferrer">
+         GitHub ↗
+      </a>
+
+      <a href="https://github.com/ash19200678-bit/amreen-cyber-portfolio"
+         target="_blank" rel="noopener noreferrer">
+         Portfolio Repository ↗
+      </a>
+
+    </div>
+  </div>
+
 </section>
 
-<!-- MOVING ANYA -->
+<footer>
+  <p>Made with creativity, curiosity and a little Waku Waku! 💗</p>
+  <p>© 2026 Amreen | Keep Learning. Keep Exploring.</p>
+</footer>
 
-<div id="anya-message">Hi! Welcome to my adventure!</div>
+<!-- CORNER ANYA MASCOT -->
 
-<img src="./Anya.png"
-     id="anya-runner"
-     alt="Click Anya to see an adventure action"
-     title="Click me for an adventure!">
+<div id="anya-mascot" role="button" tabindex="0"
+     aria-label="Click for an Anya-inspired animation">
+  <div class="speech" id="anya-speech">
+    Waku Waku! ✨
+  </div>
+  <img src="./Anya.png"
+       alt="Anya-inspired corner mascot"
+       onerror="this.style.display='none'">
+</div>
 
 <script>
+const mascot = document.getElementById("anya-mascot");
+const speech = document.getElementById("anya-speech");
 
-/* ANYA ELEMENTS */
+const messages = [
+  "Waku Waku! ✨",
+  "Mission accepted! 🕵️",
+  "Another idea unlocked! 💡",
+  "Let's go on an adventure! 🚀",
+  "Curiosity mode: ON! 💗",
+  "You can do it! 🌟",
+  "Secret mission complete! 🎉"
+];
 
-const anya = document.getElementById("anya-runner");
-const message = document.getElementById("anya-message");
+const actions = ["jump", "celebrate", "surprise"];
 
-let messageTimer;
-let actionTimer;
-let lastScroll = 0;
-let currentX = -150;
-let direction = 1;
-let actionLocked = false;
+let messageIndex = 0;
+let actionIndex = 0;
 
-/* SHOW ANYA MESSAGE */
+function anyaAction() {
+  mascot.classList.remove("jump", "celebrate", "surprise");
 
-function say(text) {
-    message.textContent = text;
-    message.classList.add("show");
+  // Restart the CSS animation.
+  void mascot.offsetWidth;
 
-    clearTimeout(messageTimer);
+  mascot.classList.add(actions[actionIndex]);
 
-    messageTimer = setTimeout(() => {
-        message.classList.remove("show");
-    }, 2300);
+  speech.textContent = messages[messageIndex];
+
+  messageIndex = (messageIndex + 1) % messages.length;
+  actionIndex = (actionIndex + 1) % actions.length;
+
+  setTimeout(() => {
+    mascot.classList.remove("jump", "celebrate", "surprise");
+  }, 1000);
+
+  createSparkles();
 }
 
-/* CREATE SPARKLES */
+mascot.addEventListener("click", anyaAction);
 
-function createSparkles() {
-    const rect = anya.getBoundingClientRect();
-
-    for (let i = 0; i < 5; i++) {
-        const sparkle = document.createElement("div");
-
-        sparkle.className = "sparkle";
-        sparkle.textContent = ["✨", "⭐", "💗"][i % 3];
-
-        sparkle.style.left =
-            (rect.left + Math.random() * rect.width) + "px";
-
-        sparkle.style.top =
-            (rect.top + Math.random() * rect.height) + "px";
-
-        document.body.appendChild(sparkle);
-
-        setTimeout(() => sparkle.remove(), 1000);
-    }
-}
-
-/* RUN ACTION */
-
-function runAction() {
-    anya.className = "running";
-    say("Adventure time! Let's go!");
-    createSparkles();
-
-    setTimeout(() => {
-        anya.className = "";
-    }, 1300);
-}
-
-/* JUMP ACTION */
-
-function jumpAction() {
-    if (actionLocked) return;
-
-    actionLocked = true;
-    anya.className = "jumping";
-
-    say("Yay! Look at me jump!");
-    createSparkles();
-
-    setTimeout(() => {
-        anya.className = "";
-        actionLocked = false;
-    }, 750);
-}
-
-/* SURPRISE ACTION */
-
-function surpriseAction() {
-    if (actionLocked) return;
-
-    actionLocked = true;
-    anya.className = "surprised";
-
-    say("Whoa! What's that?");
-    createSparkles();
-
-    setTimeout(() => {
-        anya.className = "";
-        actionLocked = false;
-    }, 800);
-}
-
-/* CELEBRATE ACTION */
-
-function celebrateAction() {
-    if (actionLocked) return;
-
-    actionLocked = true;
-    anya.className = "celebrating";
-
-    say("We did it! Amazing!");
-    createSparkles();
-
-    setTimeout(() => {
-        anya.className = "";
-        actionLocked = false;
-    }, 900);
-}
-
-/* AUTOMATIC ADVENTURE ACTIONS */
-
-function randomAdventure() {
-    const actions = [
-        runAction,
-        jumpAction,
-        surpriseAction,
-        celebrateAction
-    ];
-
-    const chosenAction =
-        actions[Math.floor(Math.random() * actions.length)];
-
-    chosenAction();
-}
-
-function startAutomaticActions() {
-    actionTimer = setInterval(() => {
-        if (!actionLocked) {
-            randomAdventure();
-        }
-    }, 7500);
-}
-
-/* CLICK ANYA FOR ACTIONS */
-
-anya.addEventListener("click", () => {
-    const actions = [
-        jumpAction,
-        surpriseAction,
-        celebrateAction,
-        runAction
-    ];
-
-    const chosenAction =
-        actions[Math.floor(Math.random() * actions.length)];
-
-    chosenAction();
+mascot.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    anyaAction();
+  }
 });
 
-/* PROJECT BUTTON ACTION */
+// Mobile navigation
 
-function projectAction(projectName) {
-    surpriseAction();
-    say("Wow! Let's explore " + projectName + "!");
-}
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-/* MOVE ANYA WITH SCROLLING */
-
-function moveAnya() {
-    const maxX = window.innerWidth - anya.offsetWidth;
-
-    currentX = (window.scrollY * 0.65) % (maxX + 150);
-
-    if (currentX > maxX) {
-        direction = -1;
-        currentX = maxX;
-    } else {
-        direction = 1;
-    }
-
-    anya.style.left = currentX + "px";
-    anya.style.transform =
-        direction < 0 ? "scaleX(-1)" : "scaleX(1)";
-}
-
-/* SCROLL REACTIONS */
-
-window.addEventListener("scroll", () => {
-    moveAnya();
-
-    const currentScroll = window.scrollY;
-
-    if (currentScroll > lastScroll + 15) {
-        anya.classList.add("running");
-    } else if (currentScroll < lastScroll - 15) {
-        anya.classList.add("running");
-    }
-
-    clearTimeout(window.scrollActionTimer);
-
-    window.scrollActionTimer = setTimeout(() => {
-        anya.className = "";
-    }, 500);
-
-    lastScroll = currentScroll;
-
-    /* CONTACT SECTION CELEBRATION */
-
-    const contact = document.getElementById("contact");
-    const rect = contact.getBoundingClientRect();
-
-    if (rect.top < window.innerHeight * 0.6 &&
-        rect.bottom > 0 &&
-        !window.contactCelebrated) {
-
-        window.contactCelebrated = true;
-        celebrateAction();
-    }
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
 });
 
-/* REVEAL ELEMENTS WHILE SCROLLING */
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+// Reveal sections as they enter the screen.
 
 const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-        }
-    });
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
 }, {
-    threshold: 0.15
+  threshold: 0.12
 });
 
 document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
+  observer.observe(element);
 });
 
-/* WELCOME ACTION */
+// Sparkle effects
+
+function createSparkles() {
+  const rect = mascot.getBoundingClientRect();
+
+  for (let i = 0; i < 5; i++) {
+    const sparkle = document.createElement("span");
+
+    sparkle.className = "sparkle";
+    sparkle.textContent = ["✦", "✨", "★"][i % 3];
+
+    sparkle.style.left =
+      (rect.left + Math.random() * rect.width) + "px";
+
+    sparkle.style.top =
+      (rect.top + Math.random() * rect.height) + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 1100);
+  }
+}
+
+// Welcome message
 
 window.addEventListener("load", () => {
-    moveAnya();
-
-    say("Hi! Welcome to my adventure!");
-
-    setTimeout(() => {
-        runAction();
-    }, 1500);
-
-    startAutomaticActions();
+  setTimeout(() => {
+    speech.textContent = "Welcome to my secret mission! 💗";
+  }, 900);
 });
 
-/* WINDOW RESIZE */
+// Anya reacts when visitors reach the contact section.
 
-window.addEventListener("resize", moveAnya);
+const contactObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      mascot.classList.remove("jump", "surprise");
+      mascot.classList.add("celebrate");
+      speech.textContent = "Mission complete! 🎉";
 
+      setTimeout(() => {
+        mascot.classList.remove("celebrate");
+      }, 1000);
+    }
+  });
+}, {
+  threshold: 0.35
+});
+
+contactObserver.observe(document.getElementById("contact"));
 </script>
 
 </body>
