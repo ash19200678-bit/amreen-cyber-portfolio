@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amreen | Anime Digital Universe</title>
+<title>Amreen | Crimson Universe</title>
 
 <style>
 * {
@@ -15,132 +15,155 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: "Times New Roman", serif;
   background: #fff;
-  color: #24212a;
+  color: #211c20;
   overflow-x: hidden;
 }
 
 header {
   position: fixed;
+  z-index: 10;
   top: 0;
   width: 100%;
   padding: 20px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #ffffffdd;
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid #f0c4cc;
   backdrop-filter: blur(12px);
-  box-shadow: 0 2px 20px #d7193f18;
-  z-index: 10;
 }
 
 .logo {
-  color: #d7193f;
-  font-size: 24px;
+  color: #c8102e;
+  font-size: 27px;
   font-weight: bold;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
 }
 
 nav {
   display: flex;
-  gap: 22px;
+  gap: 24px;
 }
 
 nav a {
+  color: #292329;
   text-decoration: none;
-  color: #29232b;
-  font-size: 14px;
-  font-weight: bold;
+  font-size: 16px;
+  transition: .3s;
 }
 
 nav a:hover {
-  color: #d7193f;
-}
-
-#universe {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
+  color: #c8102e;
 }
 
 section {
   min-height: 100vh;
-  padding: 130px 10% 80px;
+  padding: 130px 9% 80px;
   display: flex;
-  justify-content: center;
   flex-direction: column;
+  justify-content: center;
   position: relative;
   overflow: hidden;
 }
 
 .hero {
   background:
-    radial-gradient(circle at 78% 45%, #ffdce3 0%, transparent 34%),
-    linear-gradient(120deg, #fff, #fff4f6);
+    radial-gradient(circle at 78% 50%, #ffd9df 0%, transparent 36%),
+    linear-gradient(120deg, #fff, #fff5f6);
 }
 
-.content {
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero-text {
   position: relative;
   z-index: 3;
-  max-width: 800px;
 }
 
-.tag {
-  color: #d7193f;
-  font-size: 13px;
+.eyebrow {
+  color: #c8102e;
+  font-size: 15px;
   letter-spacing: 4px;
-  font-weight: bold;
   margin-bottom: 25px;
+  font-weight: bold;
 }
 
 h1 {
-  font-size: clamp(48px, 8vw, 86px);
-  line-height: 1.05;
+  font-size: clamp(50px, 7vw, 88px);
+  line-height: 1;
   margin-bottom: 25px;
 }
 
 h1 span, h2 span {
-  color: #d7193f;
+  color: #c8102e;
 }
 
 h2 {
-  font-size: clamp(38px, 6vw, 58px);
+  font-size: clamp(40px, 6vw, 65px);
   margin-bottom: 25px;
 }
 
 p {
-  font-size: 17px;
+  color: #63565c;
+  font-size: 19px;
   line-height: 1.8;
-  color: #655c65;
   max-width: 650px;
 }
 
-.main-button {
+.character {
+  width: 100%;
+  max-width: 450px;
+  justify-self: center;
+  filter: drop-shadow(0 15px 25px #c8102e22);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+.button {
   display: inline-block;
   margin-top: 30px;
-  padding: 16px 28px;
-  background: #d7193f;
+  padding: 15px 28px;
   color: white;
+  background: #c8102e;
+  border: 1px solid #c8102e;
   text-decoration: none;
-  border-radius: 5px;
-  font-weight: bold;
+  font-size: 17px;
+  letter-spacing: 1px;
   transition: .3s;
-  box-shadow: 0 8px 25px #d7193f33;
+  box-shadow: 0 8px 25px #c8102e33;
 }
 
-.main-button:hover {
-  transform: translateY(-5px);
-  background: #a90f30;
+.button:hover {
+  background: white;
+  color: #c8102e;
+  transform: translateY(-4px);
 }
 
-section:not(.hero) {
-  background: #fff;
+.content {
+  max-width: 950px;
+  position: relative;
+  z-index: 2;
+}
+
+.section-number {
+  color: #c8102e;
+  font-size: 15px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
 }
 
 #skills {
-  background: #fff6f7;
+  background: #fff5f6;
 }
 
 #projects {
@@ -148,65 +171,77 @@ section:not(.hero) {
 }
 
 #contact {
-  background: #fff3f5;
+  background: #fff5f6;
 }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 22px;
   margin-top: 35px;
-  max-width: 950px;
 }
 
 .card {
-  padding: 25px;
+  padding: 28px;
   background: white;
-  border: 1px solid #f2b7c2;
-  border-radius: 12px;
-  box-shadow: 0 8px 25px #d7193f0c;
+  border: 1px solid #efc2cb;
+  border-left: 4px solid #c8102e;
   transition: .3s;
+  box-shadow: 0 8px 25px #c8102e0d;
 }
 
 .card:hover {
   transform: translateY(-8px);
-  border-color: #d7193f;
-  box-shadow: 0 12px 30px #d7193f22;
+  box-shadow: 0 15px 30px #c8102e22;
 }
 
 .card h3 {
-  color: #d7193f;
+  font-size: 24px;
+  color: #c8102e;
   margin-bottom: 12px;
 }
 
 .card p {
-  font-size: 14px;
+  font-size: 16px;
+}
+
+.lightning {
+  position: absolute;
+  color: #c8102e;
+  font-size: 65px;
+  opacity: .12;
+  animation: flash 2s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes flash {
+  from { opacity: .08; transform: scale(.8); }
+  to { opacity: .3; transform: scale(1.2); }
 }
 
 footer {
   padding: 30px;
   text-align: center;
-  background: #25151b;
+  background: #211c20;
   color: white;
+  font-size: 16px;
 }
 
-.lightning {
-  position: absolute;
-  color: #d7193f;
-  font-size: 45px;
-  opacity: .12;
-  animation: flash 2s infinite alternate;
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
 }
 
-@keyframes flash {
-  from { opacity: .08; transform: scale(.8); }
-  to { opacity: .35; transform: scale(1.2); }
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-@media(max-width: 650px) {
+@media(max-width:750px) {
   header {
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
     padding: 15px 4%;
   }
 
@@ -217,7 +252,20 @@ footer {
   }
 
   nav a {
-    font-size: 12px;
+    font-size: 13px;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-text p {
+    margin: auto;
+  }
+
+  .character {
+    max-width: 310px;
   }
 
   section {
@@ -229,8 +277,6 @@ footer {
 </head>
 
 <body>
-
-<canvas id="universe"></canvas>
 
 <header>
   <div class="logo">AMREEN.</div>
@@ -244,22 +290,30 @@ footer {
 </header>
 
 <section class="hero" id="home">
-  <div class="lightning" style="top:25%;left:60%">ϟ</div>
-  <div class="content">
-    <div class="tag">WELCOME TO MY DIGITAL UNIVERSE</div>
-    <h1>Hi, I'm <span>Amreen</span></h1>
-    <p>
-      A technology enthusiast exploring programming,
-      creativity and the digital universe.
-      Every idea begins with imagination.
-    </p>
-    <a href="#projects" class="main-button">Explore My Work →</a>
+  <div class="lightning" style="top:20%;left:55%">ϟ</div>
+  <div class="hero-layout">
+    <div class="hero-text">
+      <div class="eyebrow">WELCOME TO MY WORLD</div>
+      <h1>Hi, I'm<br><span>Amreen.</span></h1>
+      <p>
+        A curious mind. A creative soul.
+        Exploring technology, building ideas,
+        and creating my own digital universe.
+      </p>
+      <a href="#projects" class="button">EXPLORE MY WORLD →</a>
+    </div>
+
+    <img
+      class="character"
+      src="./raiken.png"
+      alt="Raiken, the Crimson Volt — Amreen's original anime character"
+    >
   </div>
 </section>
 
 <section id="about">
-  <div class="content">
-    <div class="tag">01 / MY STORY</div>
+  <div class="content reveal">
+    <div class="section-number">01 / THE STORY BEHIND THE CREATION</div>
     <h2>About <span>Me</span></h2>
     <p>
       I am a computer science student passionate about
@@ -267,14 +321,19 @@ footer {
       I enjoy learning new technologies and building
       projects that turn imagination into reality.
     </p>
+    <br>
+    <p>
+      My journey is about curiosity, creativity and
+      discovering what I can create with technology.
+    </p>
   </div>
 </section>
 
 <section id="skills">
-  <div class="content">
-    <div class="tag">02 / MY TECHNOLOGY TOOLKIT</div>
+  <div class="content reveal">
+    <div class="section-number">02 / MY CREATIVE TOOLKIT</div>
     <h2>My <span>Skills</span></h2>
-    <p>Technologies I am learning and exploring.</p>
+    <p>Every new skill is another step in my journey.</p>
     <div class="cards">
       <div class="card"><h3>Python</h3><p>Programming and problem solving.</p></div>
       <div class="card"><h3>Java</h3><p>Object-oriented programming.</p></div>
@@ -287,8 +346,8 @@ footer {
 </section>
 
 <section id="projects">
-  <div class="content">
-    <div class="tag">03 / MY CREATIONS</div>
+  <div class="content reveal">
+    <div class="section-number">03 / IDEAS MADE REAL</div>
     <h2>My <span>Projects</span></h2>
     <div class="cards">
       <div class="card">
@@ -301,241 +360,41 @@ footer {
       </div>
       <div class="card">
         <h3>Python Projects</h3>
-        <p>Programming experiments and applications.</p>
+        <p>Programming experiments and practical applications.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section id="contact">
-  <div class="content">
-    <div class="tag">04 / LET'S CONNECT</div>
-    <h2>Contact <span>Me</span></h2>
-    <p>Let's connect, share ideas and create something amazing.</p>
-    <p style="margin-top:20px">Email: Your email will be added here.</p>
+  <div class="content reveal">
+    <div class="section-number">04 / THE NEXT CONNECTION</div>
+    <h2>Let's <span>Connect.</span></h2>
+    <p>
+      Every great creation begins with an idea.
+      Let's connect and create something meaningful.
+    </p>
+    <p style="margin-top:25px">
+      Email: Your email will be added here.
+    </p>
   </div>
 </section>
 
-<footer>© 2026 Amreen | My Digital Universe</footer>
+<footer>
+  © 2026 Amreen | The Crimson Universe
+</footer>
 
-<script type="module">
-import * as THREE from
-"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.15 });
 
-const scene = new THREE.Scene();
-
-const camera = new THREE.PerspectiveCamera(
-  45, window.innerWidth / window.innerHeight, 0.1, 100
-);
-camera.position.set(0, 0, 9);
-
-const renderer = new THREE.WebGLRenderer({
-  canvas: document.getElementById("universe"),
-  alpha: true,
-  antialias: true
-});
-
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
-
-scene.add(new THREE.AmbientLight(0xffffff, 2));
-
-const light = new THREE.PointLight(0xff3155, 40);
-light.position.set(3, 4, 5);
-scene.add(light);
-
-const avatar = new THREE.Group();
-scene.add(avatar);
-
-const skin = new THREE.MeshStandardMaterial({
-  color: 0xffd8c8,
-  roughness: 0.65
-});
-
-const hairMaterial = new THREE.MeshStandardMaterial({
-  color: 0xffa52f,
-  roughness: 0.7
-});
-
-const white = new THREE.MeshStandardMaterial({
-  color: 0xffffff,
-  roughness: 0.55
-});
-
-const red = new THREE.MeshStandardMaterial({
-  color: 0xd7193f,
-  emissive: 0x550015,
-  emissiveIntensity: 0.3
-});
-
-const dark = new THREE.MeshStandardMaterial({
-  color: 0x302a35
-});
-
-// Head
-const head = new THREE.Mesh(
-  new THREE.SphereGeometry(0.43, 32, 32),
-  skin
-);
-head.position.y = 1.15;
-avatar.add(head);
-
-// Hair cap
-const hairCap = new THREE.Mesh(
-  new THREE.SphereGeometry(0.46, 32, 24),
-  hairMaterial
-);
-hairCap.scale.set(1, 0.8, 1);
-hairCap.position.set(0, 1.4, 0);
-avatar.add(hairCap);
-
-// Spiky hair
-for (let i = 0; i < 9; i++) {
-  const angle = (i / 9) * Math.PI * 2;
-  const spike = new THREE.Mesh(
-    new THREE.ConeGeometry(0.16, 0.55, 8),
-    hairMaterial
-  );
-
-  spike.position.set(
-    Math.cos(angle) * 0.3,
-    1.55 + (i % 2) * 0.1,
-    Math.sin(angle) * 0.3
-  );
-
-  spike.rotation.z = Math.cos(angle) * 0.6;
-  spike.rotation.x = Math.sin(angle) * 0.6;
-  avatar.add(spike);
-}
-
-// Torso
-const torso = new THREE.Mesh(
-  new THREE.CapsuleGeometry(0.34, 0.65, 6, 12),
-  white
-);
-torso.position.y = 0.15;
-avatar.add(torso);
-
-// Red chest detail
-const chest = new THREE.Mesh(
-  new THREE.BoxGeometry(0.48, 0.18, 0.12),
-  red
-);
-chest.position.set(0, 0.48, 0.29);
-avatar.add(chest);
-
-// Arms and legs
-function makeLimb(x, y, length, material) {
-  const pivot = new THREE.Group();
-  pivot.position.set(x, y, 0);
-
-  const part = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.11, length, 5, 8),
-    material
-  );
-  part.position.y = -length / 2;
-  pivot.add(part);
-  avatar.add(pivot);
-  return pivot;
-}
-
-const leftArm = makeLimb(-0.42, 0.48, 0.5, red);
-const rightArm = makeLimb(0.42, 0.48, 0.5, red);
-const leftLeg = makeLimb(-0.19, -0.35, 0.52, dark);
-const rightLeg = makeLimb(0.19, -0.35, 0.52, dark);
-
-// Lightning ring
-const ring = new THREE.Mesh(
-  new THREE.TorusGeometry(1.05, 0.025, 12, 100),
-  new THREE.MeshBasicMaterial({ color: 0xe51d42 })
-);
-ring.position.z = -0.3;
-avatar.add(ring);
-
-// Floating lightning particles
-const lightningGroup = new THREE.Group();
-scene.add(lightningGroup);
-
-for (let i = 0; i < 12; i++) {
-  const bolt = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.07),
-    new THREE.MeshBasicMaterial({ color: 0xe51d42 })
-  );
-
-  const angle = i * Math.PI / 6;
-  bolt.position.set(
-    Math.cos(angle) * 1.5,
-    Math.sin(angle) * 1.5,
-    0
-  );
-
-  lightningGroup.add(bolt);
-}
-
-// Background particles
-const positions = [];
-
-for (let i = 0; i < 500; i++) {
-  positions.push(
-    (Math.random() - 0.5) * 30,
-    (Math.random() - 0.5) * 20,
-    (Math.random() - 0.5) * 10
-  );
-}
-
-const starGeometry = new THREE.BufferGeometry();
-starGeometry.setAttribute(
-  "position",
-  new THREE.Float32BufferAttribute(positions, 3)
-);
-
-const particles = new THREE.Points(
-  starGeometry,
-  new THREE.PointsMaterial({
-    color: 0xe85b75,
-    size: 0.035
-  })
-);
-
-scene.add(particles);
-
-let scroll = 0;
-
-window.addEventListener("scroll", () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  scroll = max > 0 ? window.scrollY / max : 0;
-});
-
-const clock = new THREE.Clock();
-
-function animate() {
-  requestAnimationFrame(animate);
-
-  const t = clock.getElapsedTime();
-
-  leftArm.rotation.x = Math.sin(t * 4) * 0.4;
-  rightArm.rotation.x = -Math.sin(t * 4) * 0.4;
-  leftLeg.rotation.x = -Math.sin(t * 4) * 0.3;
-  rightLeg.rotation.x = Math.sin(t * 4) * 0.3;
-
-  avatar.position.x = Math.sin(scroll * Math.PI * 2) * 2;
-  avatar.position.y = 0.4 + Math.sin(t * 2) * 0.12;
-  avatar.rotation.y = Math.sin(t * 0.6) * 0.2;
-  avatar.rotation.z = Math.sin(scroll * Math.PI * 2) * 0.25;
-
-  ring.rotation.z = t * 0.6;
-  lightningGroup.rotation.z = -t * 0.8;
-  particles.rotation.y = t * 0.02;
-
-  renderer.render(scene, camera);
-}
-
-animate();
-
-window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
 });
 </script>
 
